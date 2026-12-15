@@ -79,7 +79,7 @@ details p{font-size:.79rem;color:var(--muted);margin-top:8px}
 .m-bg.on{display:flex}
 .mdl{background:#FFF;max-width:420px;width:100%;border-radius:16px;padding:20px}
 .mdl h3{font-size:1rem;margin-bottom:10px}
-.mdl p{font-size:.83rem;color:var(--muted);margin-bottom:14px}
+.mdl p{font-size:.83rem;color:var(--muted);margin-bottom:14px;line-height:1.6}
 .mdl button{background:var(--pri);color:#FFF;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;float:right}
 </style>
 </head>
@@ -88,7 +88,6 @@ details p{font-size:.79rem;color:var(--muted);margin-top:8px}
   <header class="top-bar">
     <div class="hdr">
       <div class="brand">
-        <!-- Custom Gold & Silver Scale Logo -->
         <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
           <rect x="16.5" y="6" width="3" height="22" rx="1.5" fill="#94A3B8"/>
           <path d="M11 28h14l2 3H9l2-3z" fill="#64748B"/>
@@ -126,7 +125,6 @@ details p{font-size:.79rem;color:var(--muted);margin-top:8px}
   </div>
 
   <main class="card">
-    <!-- TAB 1: REVERSE BILL -->
     <section id="p-rev" class="panel on">
       <div class="fld">
         <div class="f-hdr"><label data-t="lW">Jewellery Weight</label><span id="netH" style="font-size:.73rem;color:var(--muted)"></span></div>
@@ -135,10 +133,7 @@ details p{font-size:.79rem;color:var(--muted);margin-top:8px}
           <div class="i-box u-sel"><select id="rU" onchange="cRev()"><option value="1" data-t="uG">Gram (g)</option><option value="10" data-t="uT1">Tola (10g)</option><option value="11.664" data-t="uT2">Tola (11.66g)</option></select></div>
         </div>
       </div>
-      <div class="fld">
-        <div class="f-hdr"><label data-t="lP">Purity / Carat</label></div>
-        <div class="i-box"><select id="rP" onchange="cRev()"></select></div>
-      </div>
+      <div class="fld"><div class="f-hdr"><label data-t="lP">Purity / Carat</label></div><div class="i-box"><select id="rP" onchange="cRev()"></select></div></div>
       <div class="fld">
         <div class="f-hdr"><label data-t="lR">Today's 24K / Pure Rate (per 10g ₹)</label><a href="https://ibjarates.com" target="_blank" rel="noopener" class="live" data-t="live">IBJA Live Rate ↗</a></div>
         <div class="i-box"><input type="number" id="rR" step="any" oninput="sRate(this.value);cRev()"><button class="mic" onclick="mic('rR',this)"></button></div>
@@ -158,7 +153,6 @@ details p{font-size:.79rem;color:var(--muted);margin-top:8px}
       <div id="resRev" class="res"><div id="mRev" class="mtr"></div><div id="bRev" class="r-b"></div></div>
     </section>
 
-    <!-- TAB 2: NEW BILL -->
     <section id="p-new" class="panel">
       <div class="fld">
         <div class="f-hdr"><label data-t="lW">Jewellery Weight</label></div>
@@ -189,7 +183,6 @@ details p{font-size:.79rem;color:var(--muted);margin-top:8px}
       <div id="resNew" class="res"><div id="bNew" class="r-b"></div></div>
     </section>
 
-    <!-- TAB 3: OLD EXCHANGE (NOW WITH GRAM/TOLA + PURITY) -->
     <section id="p-old" class="panel">
       <div class="fld">
         <div class="f-hdr"><label data-t="lOW">Old Jewellery Weight</label></div>
@@ -215,7 +208,6 @@ details p{font-size:.79rem;color:var(--muted);margin-top:8px}
       <div id="resOld" class="res"><div id="mOld" class="mtr" style="display:none"></div><div id="bOld" class="r-b"></div></div>
     </section>
 
-    <!-- TAB 4: BUDGET -->
     <section id="p-bud" class="panel">
       <div class="fld"><div class="f-hdr"><label data-t="lBA">Your Total Budget (₹)</label></div><div class="i-box"><input type="number" id="bA" placeholder="50000" step="any" oninput="cBud()"><button class="mic" onclick="mic('bA',this)"></button></div></div>
       <div class="fld"><div class="f-hdr"><label data-t="lP">Purity / Carat</label></div><div class="i-box"><select id="bP" onchange="cBud()"></select></div></div>
@@ -249,16 +241,16 @@ details p{font-size:.79rem;color:var(--muted);margin-top:8px}
   <footer class="ftr">
     <div class="badge">🇮🇳 Made in India • 100% Free & Private</div>
     <div class="f-lnk">
-      <button onclick="oMdl('a')">About Us</button>
-      <button onclick="oMdl('p')">Privacy Policy</button>
-      <button onclick="oMdl('d')">Disclaimer</button>
+      <button onclick="oMdl('a')" data-t="fA">About Us</button>
+      <button onclick="oMdl('p')" data-t="fP">Privacy Policy</button>
+      <button onclick="oMdl('d')" data-t="fD">Disclaimer</button>
     </div>
     <p>© 2026 SonaChandiHisab. Built for Smart Indian Jewellery Buyers.</p>
   </footer>
 </div>
 
 <div class="m-bg" id="iMdl" onclick="if(event.target===this)cMdl()">
-  <div class="mdl"><h3 id="mTit"></h3><p id="mTxt"></p><button onclick="cMdl()">Close</button><div style="clear:both"></div></div>
+  <div class="mdl"><h3 id="mTit"></h3><p id="mTxt"></p><button onclick="cMdl()" data-t="mCl">Close</button><div style="clear:both"></div></div>
 </div>
 
 <script>
@@ -266,8 +258,21 @@ var lang='en', metal='gold', waTxt='';
 var mSvg='<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>';
 
 var D={
- en:{trust:"Check your Gold & Silver bill here before buying or selling — 100% accurate math, zero overcharging.",gold:"Gold (सोना)",silver:"Silver (चांदी)",t1:"Bill Check",t2:"New Bill",t3:"Old Exchange",t4:"Budget",lW:"Jewellery Weight",lP:"Purity / Carat",lR:"Today's 24K / Pure Rate (per 10g ₹)",live:"IBJA Live Rate ↗",note:"*Estimated 24K/Pure rate pre-filled. Enter your shop's exact rate (auto-adjusts for 22K/18K/14K).",lB:"Jeweller's Final Bill Amount (₹)",adv:"Stone Weight / Hallmark / 5% GST",lSt:"Deduct Stone Weight (in grams)",cHm:"Add Hallmark Charge (₹53.10)",cJb:"Job Work / Own Gold (5% GST)",b1:"Check Jeweller Bill",b2:"Calculate Exact Bill",lMk:"Making Charge",lOW:"Old Jewellery Weight",lOT:"Purity / Tunch (%)",lOO:"Jeweller's Offer Amount (₹) (Optional)",b3:"Check Real Melt Value",lBA:"Your Total Budget (₹)",lBM:"Estimated Making Charge (%)",b4:"Check Weight I Can Buy",tipT:"🛡️ 3-Second Smart Buyer Checklist",tp1:"✅ <b>6-Digit HUID Hallmark:</b> Always check the 6-digit HUID code and verify it on the BIS Care app.",tp2:"✅ <b>Strict 3% GST Rule:</b> Readymade jewellery attracts only 3% GST on total (Metal + Making), never 5%.",tp3:"✅ <b>Deduct Stone Weight:</b> Always deduct pearl, kundan, or stone weight before calculating gold price.",fqT:"❓ Frequently Asked Questions (FAQs)",fq1:"Is GST on gold jewellery 3% or 5%?",fa1:"Readymade gold/silver jewellery attracts strictly 3% GST on total bill. 5% applies only on Job Work making charges.",fq2:"How to catch hidden making charges in a bill?",fa2:"Use the 'Bill Check' tab—enter weight, purity, today's rate, and the jeweller's final quote to see the exact hidden making %.",fq3:"How many grams is 1 Tola (10g vs 11.664g)?",fa3:"Modern showrooms use 10g as 1 Tola, while traditional Indian jewellers use 11.664g.",uG:"Gram (g)",uT1:"Tola (10g)",uT2:"Tola (11.66g)",rM:"Metal Value",rMk:"Hidden Making Charge",rT:"Total Bill",rH:"Hallmark Charge",sh:"📲 Share Report on WhatsApp",eB:"⚠️ Invalid Bill! Amount is below Metal + 3% GST.",eA:"Even with 0% making charge, Metal + 3% GST costs more than this bill. Please re-check weight, purity, or bill."},
- hi:{trust:"सोना-चांदी खरीदने या बेचने से पहले यहाँ बिल चेक करें — 100% सटीक हिसाब, ठगी से बचाव।",gold:"सोना (Gold)",silver:"चांदी (Silver)",t1:"बिल चेक",t2:"नया बिल",t3:"पुराना सोना",t4:"बजट से वज़न",lW:"गहने का वज़न (Weight)",lP:"शुद्धता (Purity / Carat)",lR:"आज का 24K / शुद्ध रेट (प्रति 10 ग्राम ₹)",live:"IBJA Live Rate ↗",note:"*अनुमानित 24K/शुद्ध रेट भरा है, कृपया अपनी दुकान का सही रेट डालें (22K/18K/14K अपने आप सेट होगा)।",lB:"दुकानदार ने कुल बिल कितना बताया? (₹)",adv:"पत्थर वज़न / हॉलमार्क / 5% GST",lSt:"पत्थर / नगीना वज़न घटाएं (ग्राम में)",cHm:"हॉलमार्क चार्ज जोड़ें (₹53.10)",cJb:"अपना सोना देकर बनवाया (5% GST)",b1:"बिल चेक करें",b2:"सही बिल निकालें",lMk:"मेकिंग चार्ज (Making Charge)",lOW:"पुराने गहने का वज़न",lOT:"शुद्धता / टंच (%)",lOO:"दुकानदार कितने पैसे दे रहा है? (₹) (वैकल्पिक)",b3:"असली कीमत चेक करें",lBA:"आपका कुल बजट (₹ में)",lBM:"अंदाज़न मेकिंग चार्ज (%)",b4:"कितने ग्राम आएगा?",tipT:"🛡️ 3-सेकंड ठगी से बचाव चेकलिस्ट",tp1:"✅ <b>6-डिजिट HUID हॉलमार्क:</b> गहने पर 6 अंकों का HUID कोड ज़रूर देखें और BIS Care ऐप पर वेरीफाई करें।",tp2:"✅ <b>सिर्फ 3% GST नियम:</b> रेडीमेड गहने पर (सोना + मेकिंग) के कुल बिल पर केवल 3% GST लगता है, 5% नहीं।",tp3:"✅ <b>पत्थर का वज़न (Stone Weight):</b> कुंदन या मोती वाले गहने में पत्थर का वज़न घटवाकर ही सोने का भाव लगवाएं।",fqT:"❓ ज़रूरी सवाल-जवाब (FAQs)",fq1:"सोने के बिल में GST 3% लगता है या 5%?",fa1:"रेडीमेड सोने या चांदी के गहने पर पूरे बिल पर केवल 3% GST लगता है। 5% GST केवल अपना सोना देकर बनवाने पर लगता है।",fq2:"दुकानदार का छुपा हुआ Making Charge कैसे पकड़ें?",fa2:"'बिल चेक' टैब में वज़न, शुद्धता, आज का रेट और दुकानदार का कुल बिल डालें। टूल 1 सेकंड में असली मेकिंग चार्ज (%) बता देगा।",fq3:"1 तोला कितने ग्राम का होता है (10g vs 11.664g)?",fa3:"आधुनिक शोरूम में 10 ग्राम को 1 तोला बोला जाता है, जबकि पारंपरिक बाज़ार में 1 असली तोला 11.664 ग्राम का होता है।",uG:"ग्राम (g)",uT1:"तोला (10g)",uT2:"तोला (11.66g)",rM:"असली मेटल कीमत",rMk:"छुपा मेकिंग चार्ज",rT:"कुल बिल",rH:"हॉलमार्क चार्ज",sh:"📲 WhatsApp पर परिवार को भेजें",eB:"⚠️ गलत बिल! यह अमाउंट मेटल + 3% GST से भी कम है।",eA:"0% मेकिंग चार्ज पर भी मेटल + 3% GST इससे ज़्यादा होता है। कृपया वज़न, शुद्धता या बिल दोबारा जांचें।"}
+ en:{trust:"Check your Gold & Silver bill here before buying or selling — 100% accurate math, zero overcharging.",gold:"Gold (सोना)",silver:"Silver (चांदी)",t1:"Bill Check",t2:"New Bill",t3:"Old Exchange",t4:"Budget",lW:"Jewellery Weight",lP:"Purity / Carat",lR:"Today's 24K / Pure Rate (per 10g ₹)",live:"IBJA Live Rate ↗",note:"*Estimated 24K/Pure rate pre-filled. Enter your shop's exact rate (auto-adjusts for 22K/18K/14K).",lB:"Jeweller's Final Bill Amount (₹)",adv:"Stone Weight / Hallmark / 5% GST",lSt:"Deduct Stone Weight (in grams)",cHm:"Add Hallmark Charge (₹53.10)",cJb:"Job Work / Own Gold (5% GST)",b1:"Check Jeweller Bill",b2:"Calculate Exact Bill",lMk:"Making Charge",lOW:"Old Jewellery Weight",lOT:"Purity / Tunch (%)",lOO:"Jeweller's Offer Amount (₹) (Optional)",b3:"Check Real Melt Value",lBA:"Your Total Budget (₹)",lBM:"Estimated Making Charge (%)",b4:"Check Weight I Can Buy",tipT:"🛡️ 3-Second Smart Buyer Checklist",tp1:"✅ <b>6-Digit HUID Hallmark:</b> Always check the 6-digit HUID code and verify it on the BIS Care app.",tp2:"✅ <b>Strict 3% GST Rule:</b> Readymade jewellery attracts only 3% GST on total (Metal + Making), never 5%.",tp3:"✅ <b>Deduct Stone Weight:</b> Always deduct pearl, kundan, or stone weight before calculating gold price.",fqT:"❓ Frequently Asked Questions (FAQs)",fq1:"Is GST on gold jewellery 3% or 5%?",fa1:"Readymade gold/silver jewellery attracts strictly 3% GST on total bill. 5% applies only on Job Work making charges.",fq2:"How to catch hidden making charges in a bill?",fa2:"Use the 'Bill Check' tab—enter weight, purity, today's rate, and the jeweller's final quote to see the exact hidden making %.",fq3:"How many grams is 1 Tola (10g vs 11.664g)?",fa3:"Modern showrooms use 10g as 1 Tola, while traditional Indian jewellers use 11.664g.",uG:"Gram (g)",uT1:"Tola (10g)",uT2:"Tola (11.66g)",rM:"Metal Value",rMk:"Hidden Making Charge",rT:"Total Bill",rH:"Hallmark Charge",sh:"📲 Share Report on WhatsApp",eB:"⚠️ Invalid Bill! Amount is below Metal + 3% GST.",eA:"Even with 0% making charge, Metal + 3% GST costs more than this bill. Please re-check weight, purity, or bill.",fA:"About Us",fP:"Privacy Policy",fD:"Disclaimer",mCl:"Close"},
+ hi:{trust:"सोना-चांदी खरीदने या बेचने से पहले यहाँ बिल चेक करें — 100% सटीक हिसाब, ठगी से बचाव।",gold:"सोना (Gold)",silver:"चांदी (Silver)",t1:"बिल चेक",t2:"नया बिल",t3:"पुराना सोना",t4:"बजट से वज़न",lW:"गहने का वज़न (Weight)",lP:"शुद्धता (Purity / Carat)",lR:"आज का 24K / शुद्ध रेट (प्रति 10 ग्राम ₹)",live:"IBJA Live Rate ↗",note:"*अनुमानित 24K/शुद्ध रेट भरा है, कृपया अपनी दुकान का सही रेट डालें (22K/18K/14K अपने आप सेट होगा)।",lB:"दुकानदार ने कुल बिल कितना बताया? (₹)",adv:"पत्थर वज़न / हॉलमार्क / 5% GST",lSt:"पत्थर / नगीना वज़न घटाएं (ग्राम में)",cHm:"हॉलमार्क चार्ज जोड़ें (₹53.10)",cJb:"अपना सोना देकर बनवाया (5% GST)",b1:"बिल चेक करें",b2:"सही बिल निकालें",lMk:"मेकिंग चार्ज (Making Charge)",lOW:"पुराने गहने का वज़न",lOT:"शुद्धता / टंच (%)",lOO:"दुकानदार कितने पैसे दे रहा है? (₹) (वैकल्पिक)",b3:"असली कीमत चेक करें",lBA:"आपका कुल बजट (₹ में)",lBM:"अंदाज़न मेकिंग चार्ज (%)",b4:"कितने ग्राम आएगा?",tipT:"🛡️ 3-सेकंड ठगी से बचाव चेकलिस्ट",tp1:"✅ <b>6-डिजिट HUID हॉलमार्क:</b> गहने पर 6 अंकों का HUID कोड ज़रूर देखें और BIS Care ऐप पर वेरीफाई करें।",tp2:"✅ <b>सिर्फ 3% GST नियम:</b> रेडीमेड गहने पर (सोना + मेकिंग) के कुल बिल पर केवल 3% GST लगता है, 5% नहीं।",tp3:"✅ <b>पत्थर का वज़न (Stone Weight):</b> कुंदन या मोती वाले गहने में पत्थर का वज़न घटवाकर ही सोने का भाव लगवाएं।",fqT:"❓ ज़रूरी सवाल-जवाब (FAQs)",fq1:"सोने के बिल में GST 3% लगता है या 5%?",fa1:"रेडीमेड सोने या चांदी के गहने पर पूरे बिल पर केवल 3% GST लगता है। 5% GST केवल अपना सोना देकर बनवाने पर लगता है।",fq2:"दुकानदार का छुपा हुआ Making Charge कैसे पकड़ें?",fa2:"'बिल चेक' टैब में वज़न, शुद्धता, आज का रेट और दुकानदार का कुल बिल डालें। टूल 1 सेकंड में असली मेकिंग चार्ज (%) बता देगा।",fq3:"1 तोला कितने ग्राम का होता है (10g vs 11.664g)?",fa3:"आधुनिक शोरूम में 10 ग्राम को 1 तोला बोला जाता है, जबकि पारंपरिक बाज़ार में 1 असली तोला 11.664 ग्राम का होता है।",uG:"ग्राम (g)",uT1:"तोला (10g)",uT2:"तोला (11.66g)",rM:"असली मेटल कीमत",rMk:"छुपा मेकिंग चार्ज",rT:"कुल बिल",rH:"हॉलमार्क चार्ज",sh:"📲 WhatsApp पर परिवार को भेजें",eB:"⚠️ गलत बिल! यह अमाउंट मेटल + 3% GST से भी कम है।",eA:"0% मेकिंग चार्ज पर भी मेटल + 3% GST इससे ज़्यादा होता है। कृपया वज़न, शुद्धता या बिल दोबारा जांचें।",fA:"हमारे बारे में",fP:"प्राइवेसी पॉलिसी",fD:"अस्वीकरण (Disclaimer)",mCl:"बंद करें"}
+};
+
+var MD={
+ en:{
+   a:['About SonaChandiHisab','SonaChandiHisab is a 100% Free, Made in India web tool designed to help Indian jewellery buyers check exact 24K/22K/18K/14K gold & silver bills, hidden making charges, and 3% GST.'],
+   p:['Privacy Policy','We do not store any personal data, bills, or phone numbers on any server. All calculations happen locally in your browser.'],
+   d:['Disclaimer','Calculations are for informational purposes. Live rates vary by city and jeweller. Always verify with your jeweller’s official tax invoice before final payment.']
+ },
+ hi:{
+   a:['SonaChandiHisab के बारे में','SonaChandiHisab एक 100% फ्री, Made in India वेब टूल है, जिसे भारतीय ग्राहकों को 24K/22K/18K/14K सोने-चांदी के बिल, छुपे मेकिंग चार्ज और 3% GST का 100% सटीक हिसाब समझाने के लिए बनाया गया है।'],
+   p:['प्राइवेसी पॉलिसी (Privacy Policy)','हम आपका कोई भी पर्सनल डेटा, बिल या मोबाइल नंबर किसी भी सर्वर पर सेव नहीं करते। सारी गणना केवल आपके मोबाइल ब्राउज़र के अंदर ही होती है।'],
+   d:['अस्वीकरण (Disclaimer)','इस टूल में दी गई गणना जानकारी के उद्देश्य से है। सोने-चांदी के लाइव भाव शहर और दुकान के अनुसार बदल सकते हैं। कृपया अंतिम भुगतान से पहले अपने ज्वेलर के पक्के GST बिल से मिलान अवश्य करें।']
+ }
 };
 
 var P={
@@ -341,7 +346,7 @@ function cRev(sc){
 
   if(bmh < minPossibleBill - 1){
     m.className='mtr m-r'; m.textContent=t.eB;
-    $('bRev').innerHTML='<div class="r-row"><span>'+t.rM+' ('+ng.toFixed(2)+'g)</span><b>'+f(mv)+'</b></div><div class="r-row"><span>Min Bill (with 3% GST)</span><b>'+f(minPossibleBill+hm)+'</b></div><div class="r-row"><span>Entered Bill</span><b style="color:var(--r)">'+f(bl)+'</b></div><div class="adv-msg">⚠️ '+t.eA+'</div>';
+    $('bRev').innerHTML='<div class="r-row"><span>'+t.rM+' ('+ng.toFixed(2)+'g)</span><b>'+f(mv)+'</b></div><div class="r-row"><span>Min Bill (+3% GST)</span><b>'+f(minPossibleBill+hm)+'</b></div><div class="r-row"><span>Entered Bill</span><b style="color:var(--r)">'+f(bl)+'</b></div><div class="adv-msg">⚠️ '+t.eA+'</div>';
     $('resRev').classList.add('on'); if(sc)$('resRev').scrollIntoView({behavior:'smooth',block:'nearest'}); return;
   }
 
@@ -403,8 +408,7 @@ function cBud(sc){
 function openWA(txt){window.open('https://'+'wa.me/?text='+encodeURIComponent(txt),'_blank');}
 function shRep(){if(navigator.share){navigator.share({title:'SonaChandiHisab',text:waTxt}).catch(function(){openWA(waTxt);});}else{openWA(waTxt);}}
 function shareWeb(){var t='⚖️ Check Gold & Silver bills, hidden making charges & 3% GST in 5 seconds (100% Free): '+location.href;if(navigator.share){navigator.share({title:'SonaChandiHisab',text:t,url:location.href}).catch(function(){openWA(t);});}else{openWA(t);}}
-var MD={a:['About SonaChandiHisab','SonaChandiHisab is a 100% Free, Made in India web tool designed to help Indian jewellery buyers check exact 24K/22K/18K/14K gold & silver bills, hidden making charges, and 3% GST.'],p:['Privacy Policy','We do not store any personal data, bills, or phone numbers on any server. All calculations happen locally in your browser.'],d:['Disclaimer','Calculations are for informational purposes. Live rates vary by city and jeweller. Always verify with your jeweller’s official tax invoice before final payment.']};
-function oMdl(k){$('mTit').textContent=MD[k][0];$('mTxt').textContent=MD[k][1];$('iMdl').classList.add('on');}
+function oMdl(k){$('mTit').textContent=MD[lang][k][0];$('mTxt').textContent=MD[lang][k][1];$('iMdl').classList.add('on');}
 function cMdl(){$('iMdl').classList.remove('on');}
 init();
 </script>
