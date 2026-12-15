@@ -1,219 +1,249 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#D97706">
+<meta name="theme-color" content="#0F172A">
 <title>SonaChandiHisab — Gold & Silver Bill, Making Charge & 3% GST Checker India</title>
-<meta name="description" content="सोना-चांदी खरीदने या बेचने से पहले SonaChandiHisab पर बिल चेक करें। 5 सेकंड में छुपा मेकिंग चार्ज, 3% GST, पत्थर का वज़न और पुराना सोना एक्सचेंज का 100% सटीक हिसाब।">
-<meta name="keywords" content="gold making charge calculator, gold bill checker india, sone ka hisab, 3 percent gst gold calculator, reverse gold bill check, old gold exchange calculator, tola to gram, silver bill calculator">
+<meta name="description" content="सोना-चांदी खरीदने या बेचने से पहले SonaChandiHisab पर बिल चेक करें। 24K/22K/18K/14K Gold & Silver का सही बिल, 3% GST, पत्थर का वज़न और पुराना सोना एक्सचेंज का 100% सटीक हिसाब।">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="SonaChandiHisab — सोने-चांदी का बिल चेक करें और ठगी से बचें">
-<meta property="og:description" content="5 सेकंड में दुकानदार का छुपा मेकिंग चार्ज, 3% GST और असली बिल चेक करें। 100% फ्री, Made in India.">
+<meta property="og:title" content="SonaChandiHisab — Gold & Silver Bill & Making Charge Checker">
+<meta property="og:description" content="Check hidden making charges, 3% GST, and exact 24K/22K/18K/14K gold & silver prices in 5 seconds. 100% Free, Made in India.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SonaChandiHisab","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"सोने के बिल में GST 3% लगता है या 5%?","acceptedAnswer":{"@type":"Answer","text":"रेडीमेड सोने या चांदी के गहने पर पूरे बिल पर केवल 3% GST लगता है। 5% GST केवल अपना सोना देकर बनवाने (Job Work) पर लगता है।"}},{"@type":"Question","name":"1 तोला कितने ग्राम का होता है?","acceptedAnswer":{"@type":"Answer","text":"आधुनिक शोरूम में 10 ग्राम को 1 तोला बोला जाता है, जबकि पारंपरिक बाज़ार में 1 असली तोला 11.664 ग्राम का होता है।"}}]}</script>
 <style>
-:root{--bg:#F8FAFC;--card:#FFF;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--pri:#D97706;--pri-d:#B45309;--pri-s:#FEF3C7;--g:#15803D;--g-bg:#DCFCE7;--y:#B45309;--y-bg:#FEF3C7;--r:#B91C1C;--r-bg:#FEE2E2}
-body.silver{--pri:#475569;--pri-d:#334155;--pri-s:#F1F5F9}
+:root{--bg:#F1F5F9;--card:#FFF;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--pri:#D97706;--pri-d:#B45309;--pri-s:#FEF3C7;--g:#15803D;--g-bg:#DCFCE7;--y:#B45309;--y-bg:#FEF3C7;--r:#B91C1C;--r-bg:#FEE2E2}
+body.silver{--pri:#334155;--pri-d:#1E293B;--pri-s:#E2E8F0}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:36px}
-.wrap{max-width:500px;margin:0 auto;padding:14px}
-.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
-.hdr h1{font-size:1.18rem;font-weight:800}
+body{background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:40px}
+.wrap{max-width:490px;margin:0 auto;padding:12px}
+.top-bar{background:#0F172A;color:#FFF;padding:14px 16px;border-radius:18px;margin-bottom:12px;box-shadow:0 8px 24px rgba(15,23,42,.15)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand h1{font-size:1.15rem;font-weight:800;letter-spacing:-.3px;background:linear-gradient(90deg,#FBBF24,#F8FAFC);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .h-act{display:flex;align-items:center;gap:6px}
-.l-grp{display:flex;background:#E2E8F0;padding:3px;border-radius:20px}
-.l-btn{border:none;background:none;padding:4px 10px;border-radius:16px;font-size:.74rem;font-weight:700;color:var(--muted);cursor:pointer}
-.l-btn.on{background:#FFF;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.sh-btn{background:#FFF;border:1.5px solid var(--border);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text)}
-.trust{background:var(--pri-s);color:var(--pri-d);padding:9px 12px;border-radius:12px;font-size:.76rem;font-weight:700;margin-bottom:12px;text-align:center}
-.m-sw{display:grid;grid-template-columns:1fr 1fr;background:#E2E8F0;padding:4px;border-radius:14px;margin-bottom:12px}
-.m-btn{border:none;background:none;padding:9px;border-radius:11px;font-size:.88rem;font-weight:700;color:var(--muted);cursor:pointer}
-.m-btn.on{background:#FFF;color:var(--pri-d);box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
-.t-btn{background:#FFF;border:1.5px solid var(--border);border-radius:12px;padding:8px 4px;font-size:.72rem;font-weight:700;color:var(--muted);cursor:pointer}
-.t-btn.on{background:var(--pri);color:#FFF;border-color:var(--pri)}
-.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(15,23,42,.06);border:1px solid var(--border);margin-bottom:16px}
+.l-grp{display:flex;background:#1E293B;padding:3px;border-radius:20px;border:1px solid #334155}
+.l-btn{border:none;background:none;padding:4px 10px;border-radius:16px;font-size:.72rem;font-weight:700;color:#94A3B8;cursor:pointer}
+.l-btn.on{background:#F59E0B;color:#0F172A}
+.sh-btn{background:#1E293B;border:1px solid #334155;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#F8FAFC}
+.trust{font-size:.74rem;color:#CBD5E1;line-height:1.4}
+.m-sw{display:grid;grid-template-columns:1fr 1fr;background:#E2E8F0;padding:4px;border-radius:14px;margin-bottom:10px}
+.m-btn{border:none;background:none;padding:9px;border-radius:11px;font-size:.86rem;font-weight:800;color:var(--muted);cursor:pointer;transition:.2s}
+.m-btn.on{background:#FFF;color:var(--pri-d);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.t-btn{background:#FFF;border:1.5px solid var(--border);border-radius:12px;padding:9px 4px;font-size:.72rem;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s}
+.t-btn.on{background:var(--pri);color:#FFF;border-color:var(--pri);box-shadow:0 4px 12px rgba(217,119,6,.25)}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 4px 20px rgba(15,23,42,.05);border:1px solid var(--border);margin-bottom:14px}
 .panel{display:none}.panel.on{display:block}
 .fld{margin-bottom:13px}
 .f-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:6px}
-.f-hdr label{font-size:.82rem;font-weight:700}
-.live{font-size:.72rem;color:var(--pri-d);font-weight:700;text-decoration:none;background:var(--pri-s);padding:3px 8px;border-radius:8px;white-space:nowrap}
-.note{font-size:.7rem;color:var(--muted);margin-top:4px;display:block}
+.f-hdr label{font-size:.8rem;font-weight:700;color:#334155}
+.live{font-size:.7rem;color:var(--pri-d);font-weight:700;text-decoration:none;background:var(--pri-s);padding:3px 8px;border-radius:8px;white-space:nowrap}
+.note{font-size:.69rem;color:var(--muted);margin-top:4px;display:block}
 .row{display:flex;gap:8px}
 .i-box{position:relative;flex:1;display:flex;align-items:center}
-.i-box input,.i-box select{width:100%;padding:11px 36px 11px 12px;border:1.5px solid var(--border);border-radius:12px;font-size:.95rem;font-weight:600;color:var(--text);background:#FFF;outline:none}
+.i-box input,.i-box select{width:100%;padding:11px 36px 11px 12px;border:1.5px solid var(--border);border-radius:12px;font-size:.94rem;font-weight:700;color:var(--text);background:#F8FAFC;outline:none}
 .i-box select{padding-right:8px}
-.i-box input:focus,.i-box select:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-s)}
-.u-sel{width:122px;flex:none}
+.i-box input:focus,.i-box select:focus{background:#FFF;border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-s)}
+.u-sel{width:124px;flex:none}
 .mic{position:absolute;right:5px;background:none;border:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#64748B}
-.mic svg{width:18px;height:18px;fill:currentColor}
+.mic svg{width:17px;height:17px;fill:currentColor}
 .mic.rec{background:#FEE2E2;color:#DC2626}
-.adv-t{background:none;border:none;color:var(--pri-d);font-size:.8rem;font-weight:700;cursor:pointer;margin-bottom:10px;display:inline-block}
-.adv-b{display:none;background:#F8FAFC;border:1px dashed var(--border);border-radius:12px;padding:12px;margin-bottom:14px}
+.adv-t{background:none;border:none;color:var(--pri-d);font-size:.78rem;font-weight:700;cursor:pointer;margin-bottom:10px;display:inline-block}
+.adv-b{display:none;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:12px;padding:12px;margin-bottom:14px}
 .adv-b.on{display:block}
-.chk{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;margin-top:8px;cursor:pointer}
+.chk{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;margin-top:8px;cursor:pointer}
 .chk input{width:16px;height:16px;accent-color:var(--pri)}
-.c-btn{width:100%;background:var(--pri);color:#FFF;border:none;padding:13px;border-radius:12px;font-size:.98rem;font-weight:800;cursor:pointer}
+.c-btn{width:100%;background:linear-gradient(135deg,var(--pri),var(--pri-d));color:#FFF;border:none;padding:13px;border-radius:12px;font-size:.96rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .res{display:none;margin-top:16px;border-radius:14px;border:1.5px solid var(--border);overflow:hidden}
 .res.on{display:block}
-.mtr{padding:12px 14px;font-weight:800;font-size:.88rem}
+.mtr{padding:11px 14px;font-weight:800;font-size:.86rem}
 .m-g{background:var(--g-bg);color:var(--g)}.m-y{background:var(--y-bg);color:var(--y)}.m-r{background:var(--r-bg);color:var(--r)}
 .r-b{padding:14px;background:#FFF}
-.r-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.86rem;border-bottom:1px solid #F1F5F9;gap:8px}
+.r-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.85rem;border-bottom:1px solid #F1F5F9;gap:8px}
 .r-row.tot{font-size:.98rem;font-weight:800;border-top:1.5px solid var(--border);border-bottom:none;margin-top:6px;padding-top:10px}
-.adv-msg{margin-top:10px;padding:10px;background:#F8FAFC;border-radius:10px;font-size:.8rem;border-left:3px solid var(--pri)}
-.wa{width:100%;margin-top:12px;background:#16A34A;color:#FFF;border:none;padding:11px;border-radius:10px;font-size:.86rem;font-weight:700;cursor:pointer}
-.s-tit{font-size:.92rem;font-weight:800;margin-bottom:10px}
-.tips{list-style:none;font-size:.8rem;display:grid;gap:8px}
+.adv-msg{margin-top:10px;padding:10px;background:#F8FAFC;border-radius:10px;font-size:.79rem;border-left:3px solid var(--pri)}
+.wa{width:100%;margin-top:12px;background:#16A34A;color:#FFF;border:none;padding:11px;border-radius:10px;font-size:.85rem;font-weight:700;cursor:pointer}
+.s-tit{font-size:.9rem;font-weight:800;margin-bottom:10px}
+.tips{list-style:none;font-size:.79rem;display:grid;gap:8px}
 .tips li{background:#F8FAFC;padding:9px 11px;border-radius:10px;border:1px solid var(--border)}
 details{background:#FFF;border:1px solid var(--border);border-radius:12px;padding:11px 14px;margin-bottom:8px}
-summary{font-size:.84rem;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary{font-size:.82rem;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
 summary::after{content:"+";color:var(--pri);font-size:1.1rem}
 details[open] summary::after{content:"-"}
-details p{font-size:.8rem;color:var(--muted);margin-top:8px}
-.ftr{text-align:center;margin-top:18px;font-size:.76rem;color:var(--muted)}
-.badge{display:inline-block;background:#FFF;border:1px solid var(--border);padding:5px 12px;border-radius:20px;font-size:.74rem;font-weight:700;color:var(--text);margin-bottom:10px}
+details p{font-size:.79rem;color:var(--muted);margin-top:8px}
+.ftr{text-align:center;margin-top:16px;font-size:.75rem;color:var(--muted)}
+.badge{display:inline-block;background:#FFF;border:1px solid var(--border);padding:5px 12px;border-radius:20px;font-size:.73rem;font-weight:700;color:var(--text);margin-bottom:10px}
 .f-lnk{display:flex;justify-content:center;gap:14px;margin-bottom:8px}
-.f-lnk button{background:none;border:none;color:var(--pri-d);font-weight:700;cursor:pointer;font-size:.76rem}
-.m-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99;align-items:center;justify-content:center;padding:16px}
+.f-lnk button{background:none;border:none;color:var(--pri-d);font-weight:700;cursor:pointer;font-size:.75rem}
+.m-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:99;align-items:center;justify-content:center;padding:16px}
 .m-bg.on{display:flex}
 .mdl{background:#FFF;max-width:420px;width:100%;border-radius:16px;padding:20px}
 .mdl h3{font-size:1rem;margin-bottom:10px}
-.mdl p{font-size:.84rem;color:var(--muted);margin-bottom:14px}
+.mdl p{font-size:.83rem;color:var(--muted);margin-bottom:14px}
 .mdl button{background:var(--pri);color:#FFF;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;float:right}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hdr">
-    <h1>⚖️ SonaChandiHisab</h1>
-    <div class="h-act">
-      <div class="l-grp">
-        <button class="l-btn on" id="lHi" onclick="setLang('hi')">हिंदी</button>
-        <button class="l-btn" id="lEn" onclick="setLang('en')">EN</button>
+  <header class="top-bar">
+    <div class="hdr">
+      <div class="brand">
+        <!-- Custom Gold & Silver Scale Logo -->
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+          <rect x="16.5" y="6" width="3" height="22" rx="1.5" fill="#94A3B8"/>
+          <path d="M11 28h14l2 3H9l2-3z" fill="#64748B"/>
+          <path d="M6 11h24" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M7 11L4 19h6L7 11z" stroke="#FBBF24" stroke-width="1.5"/>
+          <ellipse cx="7" cy="20" rx="4.5" ry="2.2" fill="#F59E0B"/>
+          <path d="M29 11l-3 8h6l-3-8z" stroke="#CBD5E1" stroke-width="1.5"/>
+          <ellipse cx="29" cy="20" rx="4.5" ry="2.2" fill="#E2E8F0"/>
+        </svg>
+        <h1>SonaChandiHisab</h1>
       </div>
-      <button class="sh-btn" onclick="shareWeb()" title="Share">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
-      </button>
+      <div class="h-act">
+        <div class="l-grp">
+          <button class="l-btn on" id="lEn" onclick="setLang('en')">EN</button>
+          <button class="l-btn" id="lHi" onclick="setLang('hi')">हिंदी</button>
+        </div>
+        <button class="sh-btn" onclick="shareWeb()" title="Share">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+        </button>
+      </div>
     </div>
+    <div class="trust" data-t="trust">Check your Gold & Silver bill here before buying or selling — 100% accurate math, zero overcharging.</div>
   </header>
 
-  <div class="trust" data-t="trust">सोना-चांदी खरीदने या बेचने से पहले यहाँ बिल चेक करें — 100% सटीक हिसाब, ठगी से बचाव।</div>
-
   <div class="m-sw">
-    <button class="m-btn on" id="bGold" onclick="setMetal('gold')">🟡 <span data-t="gold">सोना (Gold)</span></button>
-    <button class="m-btn" id="bSilv" onclick="setMetal('silver')">⚪ <span data-t="silver">चांदी (Silver)</span></button>
+    <button class="m-btn on" id="bGold" onclick="setMetal('gold')">🟡 <span data-t="gold">Gold (सोना)</span></button>
+    <button class="m-btn" id="bSilv" onclick="setMetal('silver')">⚪ <span data-t="silver">Silver (चांदी)</span></button>
   </div>
 
   <div class="tabs">
-    <button class="t-btn on" onclick="swTab('rev',this)" data-t="t1">बिल चेक</button>
-    <button class="t-btn" onclick="swTab('new',this)" data-t="t2">नया बिल</button>
-    <button class="t-btn" onclick="swTab('old',this)" data-t="t3">पुराना सोना</button>
-    <button class="t-btn" onclick="swTab('bud',this)" data-t="t4">बजट से वज़न</button>
+    <button class="t-btn on" onclick="swTab('rev',this)" data-t="t1">Bill Check</button>
+    <button class="t-btn" onclick="swTab('new',this)" data-t="t2">New Bill</button>
+    <button class="t-btn" onclick="swTab('old',this)" data-t="t3">Old Exchange</button>
+    <button class="t-btn" onclick="swTab('bud',this)" data-t="t4">Budget</button>
   </div>
 
   <main class="card">
+    <!-- TAB 1: REVERSE BILL -->
     <section id="p-rev" class="panel on">
       <div class="fld">
-        <div class="f-hdr"><label data-t="lW">गहने का वज़न (Weight)</label><span id="netH" style="font-size:.74rem;color:var(--muted)"></span></div>
+        <div class="f-hdr"><label data-t="lW">Jewellery Weight</label><span id="netH" style="font-size:.73rem;color:var(--muted)"></span></div>
         <div class="row">
           <div class="i-box"><input type="number" id="rW" placeholder="Type or speak..." step="any" oninput="cRev()"><button class="mic" onclick="mic('rW',this)"></button></div>
-          <div class="i-box u-sel"><select id="rU" onchange="cRev()"><option value="1" data-t="uG">ग्राम (g)</option><option value="10" data-t="uT1">तोला (10g)</option><option value="11.664" data-t="uT2">तोला (11.66g)</option></select></div>
+          <div class="i-box u-sel"><select id="rU" onchange="cRev()"><option value="1" data-t="uG">Gram (g)</option><option value="10" data-t="uT1">Tola (10g)</option><option value="11.664" data-t="uT2">Tola (11.66g)</option></select></div>
         </div>
       </div>
       <div class="fld">
-        <div class="f-hdr"><label data-t="lP">शुद्धता (Purity / Carat)</label></div>
+        <div class="f-hdr"><label data-t="lP">Purity / Carat</label></div>
         <div class="i-box"><select id="rP" onchange="cRev()"></select></div>
       </div>
       <div class="fld">
-        <div class="f-hdr"><label data-t="lR">आज का रेट (प्रति 10 ग्राम ₹)</label><a href="https://ibjarates.com" target="_blank" rel="noopener" class="live" data-t="live">IBJA Live Rate ↗</a></div>
+        <div class="f-hdr"><label data-t="lR">Today's 24K / Pure Rate (per 10g ₹)</label><a href="https://ibjarates.com" target="_blank" rel="noopener" class="live" data-t="live">IBJA Live Rate ↗</a></div>
         <div class="i-box"><input type="number" id="rR" step="any" oninput="sRate(this.value);cRev()"><button class="mic" onclick="mic('rR',this)"></button></div>
-        <span class="note" data-t="note">*अनुमानित रेट भरा है, कृपया अपनी दुकान या दुकानदार का सही रेट डालें।</span>
+        <span class="note" data-t="note">*Estimated 24K/Pure rate pre-filled. Enter your shop's exact rate (auto-adjusts for 22K/18K/14K).</span>
       </div>
       <div class="fld">
-        <div class="f-hdr"><label data-t="lB">दुकानदार ने कुल बिल कितना बताया? (₹)</label></div>
+        <div class="f-hdr"><label data-t="lB">Jeweller's Final Bill Amount (₹)</label></div>
         <div class="i-box"><input type="number" id="rB" placeholder="Type or speak..." step="any" oninput="cRev()"><button class="mic" onclick="mic('rB',this)"></button></div>
       </div>
-      <button class="adv-t" onclick="tAdv('aRev')">➕ <span data-t="adv">पत्थर वज़न / हॉलमार्क / 5% GST</span></button>
+      <button class="adv-t" onclick="tAdv('aRev')">➕ <span data-t="adv">Stone Weight / Hallmark / 5% GST</span></button>
       <div id="aRev" class="adv-b">
-        <div class="fld" style="margin-bottom:6px"><label data-t="lSt">पत्थर / नगीना वज़न घटाएं (ग्राम में)</label><div class="i-box" style="margin-top:4px"><input type="number" id="rSt" placeholder="0" step="any" oninput="cRev()"><button class="mic" onclick="mic('rSt',this)"></button></div></div>
-        <label class="chk"><input type="checkbox" id="rHm" onchange="cRev()"><span data-t="cHm">हॉलमार्क चार्ज जोड़ें (₹53.10)</span></label>
-        <label class="chk"><input type="checkbox" id="rJb" onchange="cRev()"><span data-t="cJb">अपना सोना देकर बनवाया (5% GST)</span></label>
+        <div class="fld" style="margin-bottom:6px"><label data-t="lSt">Deduct Stone Weight (in grams)</label><div class="i-box" style="margin-top:4px"><input type="number" id="rSt" placeholder="0" step="any" oninput="cRev()"><button class="mic" onclick="mic('rSt',this)"></button></div></div>
+        <label class="chk"><input type="checkbox" id="rHm" onchange="cRev()"><span data-t="cHm">Add Hallmark Charge (₹53.10)</span></label>
+        <label class="chk"><input type="checkbox" id="rJb" onchange="cRev()"><span data-t="cJb">Job Work / Own Gold (5% GST)</span></label>
       </div>
-      <button class="c-btn" onclick="cRev(1)" data-t="b1">बिल चेक करें</button>
+      <button class="c-btn" onclick="cRev(1)" data-t="b1">Check Jeweller Bill</button>
       <div id="resRev" class="res"><div id="mRev" class="mtr"></div><div id="bRev" class="r-b"></div></div>
     </section>
 
+    <!-- TAB 2: NEW BILL -->
     <section id="p-new" class="panel">
       <div class="fld">
-        <div class="f-hdr"><label data-t="lW">गहने का वज़न (Weight)</label></div>
+        <div class="f-hdr"><label data-t="lW">Jewellery Weight</label></div>
         <div class="row">
           <div class="i-box"><input type="number" id="nW" placeholder="Type or speak..." step="any" oninput="cNew()"><button class="mic" onclick="mic('nW',this)"></button></div>
-          <div class="i-box u-sel"><select id="nU" onchange="cNew()"><option value="1" data-t="uG">ग्राम (g)</option><option value="10" data-t="uT1">तोला (10g)</option><option value="11.664" data-t="uT2">तोला (11.66g)</option></select></div>
+          <div class="i-box u-sel"><select id="nU" onchange="cNew()"><option value="1" data-t="uG">Gram (g)</option><option value="10" data-t="uT1">Tola (10g)</option><option value="11.664" data-t="uT2">Tola (11.66g)</option></select></div>
         </div>
       </div>
-      <div class="fld"><div class="f-hdr"><label data-t="lP">शुद्धता (Purity)</label></div><div class="i-box"><select id="nP" onchange="cNew()"></select></div></div>
+      <div class="fld"><div class="f-hdr"><label data-t="lP">Purity / Carat</label></div><div class="i-box"><select id="nP" onchange="cNew()"></select></div></div>
       <div class="fld">
-        <div class="f-hdr"><label data-t="lR">आज का रेट (प्रति 10 ग्राम ₹)</label><a href="https://ibjarates.com" target="_blank" rel="noopener" class="live" data-t="live">IBJA Live Rate ↗</a></div>
+        <div class="f-hdr"><label data-t="lR">Today's 24K / Pure Rate (per 10g ₹)</label><a href="https://ibjarates.com" target="_blank" rel="noopener" class="live" data-t="live">IBJA Live Rate ↗</a></div>
         <div class="i-box"><input type="number" id="nR" step="any" oninput="sRate(this.value);cNew()"><button class="mic" onclick="mic('nR',this)"></button></div>
-        <span class="note" data-t="note">*अनुमानित रेट भरा है, कृपया अपनी दुकान या दुकानदार का सही रेट डालें।</span>
+        <span class="note" data-t="note">*Estimated 24K/Pure rate pre-filled. Enter your shop's exact rate (auto-adjusts for 22K/18K/14K).</span>
       </div>
       <div class="fld">
-        <div class="f-hdr"><label data-t="lMk">मेकिंग चार्ज (Making Charge)</label></div>
+        <div class="f-hdr"><label data-t="lMk">Making Charge</label></div>
         <div class="row">
           <div class="i-box"><input type="number" id="nMk" placeholder="10" step="any" oninput="cNew()"><button class="mic" onclick="mic('nMk',this)"></button></div>
           <div class="i-box u-sel"><select id="nMt" onchange="cNew()"><option value="pct">%</option><option value="pg">₹ / g</option></select></div>
         </div>
       </div>
-      <button class="adv-t" onclick="tAdv('aNew')">➕ <span data-t="adv">पत्थर वज़न / हॉलमार्क</span></button>
+      <button class="adv-t" onclick="tAdv('aNew')">➕ <span data-t="adv">Stone Weight / Hallmark</span></button>
       <div id="aNew" class="adv-b">
-        <div class="fld" style="margin-bottom:6px"><label data-t="lSt">पत्थर / नगीना वज़न घटाएं (ग्राम में)</label><div class="i-box" style="margin-top:4px"><input type="number" id="nSt" placeholder="0" step="any" oninput="cNew()"><button class="mic" onclick="mic('nSt',this)"></button></div></div>
-        <label class="chk"><input type="checkbox" id="nHm" onchange="cNew()"><span data-t="cHm">हॉलमार्क चार्ज जोड़ें (₹53.10)</span></label>
+        <div class="fld" style="margin-bottom:6px"><label data-t="lSt">Deduct Stone Weight (in grams)</label><div class="i-box" style="margin-top:4px"><input type="number" id="nSt" placeholder="0" step="any" oninput="cNew()"><button class="mic" onclick="mic('nSt',this)"></button></div></div>
+        <label class="chk"><input type="checkbox" id="nHm" onchange="cNew()"><span data-t="cHm">Add Hallmark Charge (₹53.10)</span></label>
       </div>
-      <button class="c-btn" onclick="cNew(1)" data-t="b2">सही बिल निकालें</button>
+      <button class="c-btn" onclick="cNew(1)" data-t="b2">Calculate Exact Bill</button>
       <div id="resNew" class="res"><div id="bNew" class="r-b"></div></div>
     </section>
 
+    <!-- TAB 3: OLD EXCHANGE (NOW WITH GRAM/TOLA + PURITY) -->
     <section id="p-old" class="panel">
-      <div class="fld"><div class="f-hdr"><label data-t="lOW">पुराने गहने का वज़न (ग्राम में)</label></div><div class="i-box"><input type="number" id="oW" placeholder="Type or speak..." step="any" oninput="cOld()"><button class="mic" onclick="mic('oW',this)"></button></div></div>
-      <div class="fld"><div class="f-hdr"><label data-t="lOT">शुद्धता / टंच (Purity %)</label></div><div class="i-box"><input type="number" id="oT" value="91.6" step="any" oninput="cOld()"><button class="mic" onclick="mic('oT',this)"></button></div></div>
       <div class="fld">
-        <div class="f-hdr"><label data-t="lOR">आज का 24K / शुद्ध रेट (प्रति 10 ग्राम ₹)</label><a href="https://ibjarates.com" target="_blank" rel="noopener" class="live" data-t="live">IBJA Live Rate ↗</a></div>
-        <div class="i-box"><input type="number" id="oR" step="any" oninput="cOld()"><button class="mic" onclick="mic('oR',this)"></button></div>
-        <span class="note" data-t="note">*अनुमानित रेट भरा है, कृपया अपनी दुकान या दुकानदार का सही रेट डालें।</span>
+        <div class="f-hdr"><label data-t="lOW">Old Jewellery Weight</label></div>
+        <div class="row">
+          <div class="i-box"><input type="number" id="oW" placeholder="Type or speak..." step="any" oninput="cOld()"><button class="mic" onclick="mic('oW',this)"></button></div>
+          <div class="i-box u-sel"><select id="oU" onchange="cOld()"><option value="1" data-t="uG">Gram (g)</option><option value="10" data-t="uT1">Tola (10g)</option><option value="11.664" data-t="uT2">Tola (11.66g)</option></select></div>
+        </div>
       </div>
-      <div class="fld"><div class="f-hdr"><label data-t="lOO">दुकानदार कितने पैसे दे रहा है? (₹) (वैकल्पिक)</label></div><div class="i-box"><input type="number" id="oO" placeholder="Optional..." step="any" oninput="cOld()"><button class="mic" onclick="mic('oO',this)"></button></div></div>
-      <button class="c-btn" onclick="cOld(1)" data-t="b3">असली कीमत चेक करें</button>
+      <div class="fld">
+        <div class="f-hdr"><label data-t="lOT">Purity / Tunch (%)</label></div>
+        <div class="row">
+          <div class="i-box"><input type="number" id="oT" value="91.6" step="any" oninput="cOld()"><button class="mic" onclick="mic('oT',this)"></button></div>
+          <div class="i-box u-sel"><select id="oPSel" onchange="$('oT').value=this.value;cOld()"></select></div>
+        </div>
+      </div>
+      <div class="fld">
+        <div class="f-hdr"><label data-t="lR">Today's 24K / Pure Rate (per 10g ₹)</label><a href="https://ibjarates.com" target="_blank" rel="noopener" class="live" data-t="live">IBJA Live Rate ↗</a></div>
+        <div class="i-box"><input type="number" id="oR" step="any" oninput="sRate(this.value);cOld()"><button class="mic" onclick="mic('oR',this)"></button></div>
+        <span class="note" data-t="note">*Estimated 24K/Pure rate pre-filled. Enter your shop's exact rate.</span>
+      </div>
+      <div class="fld"><div class="f-hdr"><label data-t="lOO">Jeweller's Offer Amount (₹) (Optional)</label></div><div class="i-box"><input type="number" id="oO" placeholder="Optional..." step="any" oninput="cOld()"><button class="mic" onclick="mic('oO',this)"></button></div></div>
+      <button class="c-btn" onclick="cOld(1)" data-t="b3">Check Real Melt Value</button>
       <div id="resOld" class="res"><div id="mOld" class="mtr" style="display:none"></div><div id="bOld" class="r-b"></div></div>
     </section>
 
+    <!-- TAB 4: BUDGET -->
     <section id="p-bud" class="panel">
-      <div class="fld"><div class="f-hdr"><label data-t="lBA">आपका कुल बजट (₹ में)</label></div><div class="i-box"><input type="number" id="bA" placeholder="50000" step="any" oninput="cBud()"><button class="mic" onclick="mic('bA',this)"></button></div></div>
+      <div class="fld"><div class="f-hdr"><label data-t="lBA">Your Total Budget (₹)</label></div><div class="i-box"><input type="number" id="bA" placeholder="50000" step="any" oninput="cBud()"><button class="mic" onclick="mic('bA',this)"></button></div></div>
+      <div class="fld"><div class="f-hdr"><label data-t="lP">Purity / Carat</label></div><div class="i-box"><select id="bP" onchange="cBud()"></select></div></div>
       <div class="fld">
-        <div class="f-hdr"><label data-t="lR">आज का रेट (प्रति 10 ग्राम ₹)</label><a href="https://ibjarates.com" target="_blank" rel="noopener" class="live" data-t="live">IBJA Live Rate ↗</a></div>
+        <div class="f-hdr"><label data-t="lR">Today's 24K / Pure Rate (per 10g ₹)</label><a href="https://ibjarates.com" target="_blank" rel="noopener" class="live" data-t="live">IBJA Live Rate ↗</a></div>
         <div class="i-box"><input type="number" id="bR" step="any" oninput="sRate(this.value);cBud()"><button class="mic" onclick="mic('bR',this)"></button></div>
-        <span class="note" data-t="note">*अनुमानित रेट भरा है, कृपया अपनी दुकान या दुकानदार का सही रेट डालें।</span>
+        <span class="note" data-t="note">*Estimated 24K/Pure rate pre-filled. Enter your shop's exact rate.</span>
       </div>
-      <div class="fld"><div class="f-hdr"><label data-t="lBM">अंदाज़न मेकिंग चार्ज (%)</label></div><div class="i-box"><input type="number" id="bM" value="10" step="any" oninput="cBud()"><button class="mic" onclick="mic('bM',this)"></button></div></div>
-      <button class="c-btn" onclick="cBud(1)" data-t="b4">कितने ग्राम आएगा?</button>
+      <div class="fld"><div class="f-hdr"><label data-t="lBM">Estimated Making Charge (%)</label></div><div class="i-box"><input type="number" id="bM" value="10" step="any" oninput="cBud()"><button class="mic" onclick="mic('bM',this)"></button></div></div>
+      <button class="c-btn" onclick="cBud(1)" data-t="b4">Check Weight I Can Buy</button>
       <div id="resBud" class="res"><div id="bBud" class="r-b"></div></div>
     </section>
   </main>
 
   <section class="card">
-    <h2 class="s-tit" data-t="tipT">🛡️ 3-सेकंड ठगी से बचाव चेकलिस्ट</h2>
+    <h2 class="s-tit" data-t="tipT">🛡️ 3-Second Smart Buyer Checklist</h2>
     <ul class="tips">
-      <li data-t="tp1">✅ <b>6-डिजिट HUID हॉलमार्क:</b> गहने पर 6 अंकों का HUID कोड ज़रूर देखें और BIS Care ऐप पर वेरीफाई करें।</li>
-      <li data-t="tp2">✅ <b>सिर्फ 3% GST नियम:</b> रेडीमेड गहने पर (सोना + मेकिंग) के कुल बिल पर केवल 3% GST लगता है, 5% नहीं।</li>
-      <li data-t="tp3">✅ <b>पत्थर का वज़न (Stone Weight):</b> कुंदन या मोती वाले गहने में पत्थर का वज़न घटवाकर ही सोने का भाव लगवाएं।</li>
+      <li data-t="tp1">✅ <b>6-Digit HUID Hallmark:</b> Always check the 6-digit HUID code and verify it on the BIS Care app.</li>
+      <li data-t="tp2">✅ <b>Strict 3% GST Rule:</b> Readymade jewellery attracts only 3% GST on total (Metal + Making), never 5%.</li>
+      <li data-t="tp3">✅ <b>Deduct Stone Weight:</b> Always deduct pearl, kundan, or stone weight before calculating gold price.</li>
     </ul>
   </section>
 
   <section style="margin-bottom:16px">
-    <h2 class="s-tit" style="padding-left:4px" data-t="fqT">❓ ज़रूरी सवाल-जवाब (FAQs)</h2>
-    <details><summary data-t="fq1">सोने के बिल में GST 3% लगता है या 5%?</summary><p data-t="fa1">रेडीमेड सोने या चांदी के गहने पर पूरे बिल पर केवल 3% GST लगता है। 5% GST केवल अपना सोना देकर बनवाने (Job Work) पर लगता है।</p></details>
-    <details><summary data-t="fq2">दुकानदार का छुपा हुआ Making Charge कैसे पकड़ें?</summary><p data-t="fa2">'बिल चेक' टैब में वज़न, आज का रेट और दुकानदार का कुल बिल डालें। टूल 1 सेकंड में 3% GST और सोने की कीमत हटाकर असली मेकिंग चार्ज (%) बता देगा।</p></details>
-    <details><summary data-t="fq3">1 तोला कितने ग्राम का होता है (10g vs 11.664g)?</summary><p data-t="fa3">आधुनिक शोरूम में 10 ग्राम को 1 तोला बोला जाता है, जबकि पारंपरिक बाज़ार में 1 असली तोला 11.664 ग्राम का होता है।</p></details>
+    <h2 class="s-tit" style="padding-left:4px" data-t="fqT">❓ Frequently Asked Questions (FAQs)</h2>
+    <details><summary data-t="fq1">Is GST on gold jewellery 3% or 5%?</summary><p data-t="fa1">Readymade gold/silver jewellery attracts strictly 3% GST on total bill. 5% applies only on Job Work making charges.</p></details>
+    <details><summary data-t="fq2">How to catch hidden making charges in a bill?</summary><p data-t="fa2">Use the 'Bill Check' tab—enter weight, purity, today's rate, and the jeweller's final quote to see the exact hidden making %.</p></details>
+    <details><summary data-t="fq3">How many grams is 1 Tola (10g vs 11.664g)?</summary><p data-t="fa3">Modern showrooms use 10g as 1 Tola, while traditional Indian jewellers use 11.664g.</p></details>
   </section>
 
   <footer class="ftr">
@@ -232,15 +262,18 @@ details p{font-size:.8rem;color:var(--muted);margin-top:8px}
 </div>
 
 <script>
-var lang='hi', metal='gold', waTxt='';
+var lang='en', metal='gold', waTxt='';
 var mSvg='<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>';
 
 var D={
- hi:{trust:"सोना-चांदी खरीदने या बेचने से पहले यहाँ बिल चेक करें — 100% सटीक हिसाब, ठगी से बचाव।",gold:"सोना (Gold)",silver:"चांदी (Silver)",t1:"बिल चेक",t2:"नया बिल",t3:"पुराना सोना",t4:"बजट से वज़न",lW:"गहने का वज़न (Weight)",lP:"शुद्धता (Purity)",lR:"आज का रेट (प्रति 10 ग्राम ₹)",live:"IBJA Live Rate ↗",note:"*अनुमानित रेट भरा है, कृपया अपनी दुकान या दुकानदार का सही रेट डालें।",lB:"दुकानदार ने कुल बिल कितना बताया? (₹)",adv:"पत्थर वज़न / हॉलमार्क / 5% GST",lSt:"पत्थर / नगीना वज़न घटाएं (ग्राम में)",cHm:"हॉलमार्क चार्ज जोड़ें (₹53.10)",cJb:"अपना सोना देकर बनवाया (5% GST)",b1:"बिल चेक करें",b2:"सही बिल निकालें",lMk:"मेकिंग चार्ज (Making Charge)",lOW:"पुराने गहने का वज़न (ग्राम में)",lOT:"शुद्धता / टंच (Purity %)",lOR:"आज का 24K / शुद्ध रेट (प्रति 10 ग्राम ₹)",lOO:"दुकानदार कितने पैसे दे रहा है? (₹)",b3:"असली कीमत चेक करें",lBA:"आपका कुल बजट (₹ में)",lBM:"अंदाज़न मेकिंग चार्ज (%)",b4:"कितने ग्राम आएगा?",tipT:"🛡️ 3-सेकंड ठगी से बचाव चेकलिस्ट",tp1:"✅ <b>6-डिजिट HUID हॉलमार्क:</b> गहने पर 6 अंकों का HUID कोड ज़रूर देखें और BIS Care ऐप पर वेरीफाई करें।",tp2:"✅ <b>सिर्फ 3% GST नियम:</b> रेडीमेड गहने पर (सोना + मेकिंग) के कुल बिल पर केवल 3% GST लगता है, 5% नहीं।",tp3:"✅ <b>पत्थर का वज़न (Stone Weight):</b> कुंदन या मोती वाले गहने में पत्थर का वज़न घटवाकर ही सोने का भाव लगवाएं।",fqT:"❓ ज़रूरी सवाल-जवाब (FAQs)",fq1:"सोने के बिल में GST 3% लगता है या 5%?",fa1:"रेडीमेड सोने या चांदी के गहने पर पूरे बिल पर केवल 3% GST लगता है। 5% GST केवल अपना सोना देकर बनवाने पर लगता है।",fq2:"दुकानदार का छुपा हुआ Making Charge कैसे पकड़ें?",fa2:"'बिल चेक' टैब में वज़न, आज का रेट और दुकानदार का कुल बिल डालें। टूल 1 सेकंड में असली मेकिंग चार्ज (%) बता देगा।",fq3:"1 तोला कितने ग्राम का होता है (10g vs 11.664g)?",fa3:"आधुनिक शोरूम में 10 ग्राम को 1 तोला बोला जाता है, जबकि पारंपरिक बाज़ार में 1 असली तोला 11.664 ग्राम का होता है।",uG:"ग्राम (g)",uT1:"तोला (10g)",uT2:"तोला (11.66g)",rM:"असली मेटल कीमत",rMk:"छुपा मेकिंग चार्ज",rT:"कुल बिल",rH:"हॉलमार्क चार्ज",sh:"📲 WhatsApp पर परिवार को भेजें",eB:"⚠️ गलत अमाउंट! बिल असली मेटल कीमत से कम है।",eA:"कृपया वज़न, आज का रेट और दुकानदार का बिल दोबारा जांचें। कोई भी ज्वेलर असली मेटल कीमत से कम में गहना नहीं बेचता।"},
- en:{trust:"Check your Gold & Silver bill here before buying or selling — 100% accurate math, zero overcharging.",gold:"Gold",silver:"Silver",t1:"Bill Check",t2:"New Bill",t3:"Old Exchange",t4:"Budget",lW:"Jewellery Weight",lP:"Purity / Carat",lR:"Today's Rate (per 10g ₹)",live:"IBJA Live Rate ↗",note:"*Estimated rate pre-filled. Please enter your shop or jeweller's exact rate.",lB:"Jeweller's Final Bill Amount (₹)",adv:"Stone Weight / Hallmark / 5% GST",lSt:"Deduct Stone Weight (in grams)",cHm:"Add Hallmark Charge (₹53.10)",cJb:"Job Work / Own Gold (5% GST)",b1:"Check Jeweller Bill",b2:"Calculate Exact Bill",lMk:"Making Charge",lOW:"Old Jewellery Weight (in grams)",lOT:"Purity / Tunch (%)",lOR:"Today's Pure 24K/999 Rate (per 10g ₹)",lOO:"Jeweller's Offer Amount (₹)",b3:"Check Real Melt Value",lBA:"Your Total Budget (₹)",lBM:"Estimated Making Charge (%)",b4:"Check Weight I Can Buy",tipT:"🛡️ 3-Second Smart Buyer Checklist",tp1:"✅ <b>6-Digit HUID Hallmark:</b> Always check the 6-digit HUID code and verify it on the BIS Care app.",tp2:"✅ <b>Strict 3% GST Rule:</b> Readymade jewellery attracts only 3% GST on total (Metal + Making), never 5%.",tp3:"✅ <b>Deduct Stone Weight:</b> Always deduct pearl, kundan, or stone weight before calculating gold price.",fqT:"❓ Frequently Asked Questions (FAQs)",fq1:"Is GST on gold jewellery 3% or 5%?",fa1:"Readymade gold/silver jewellery attracts strictly 3% GST on total bill. 5% applies only on Job Work making charges.",fq2:"How to catch hidden making charges in a bill?",fa2:"Use the 'Bill Check' tab—enter weight, today's rate, and the jeweller's final quote to see the exact hidden making %.",fq3:"How many grams is 1 Tola (10g vs 11.664g)?",fa3:"Modern showrooms use 10g as 1 Tola, while traditional Indian jewellers use 11.664g.",uG:"Gram (g)",uT1:"Tola (10g)",uT2:"Tola (11.66g)",rM:"Actual Metal Value",rMk:"Hidden Making Charge",rT:"Total Bill",rH:"Hallmark Charge",sh:"📲 Share Report on WhatsApp",eB:"⚠️ Invalid Bill! Amount is less than Metal Value.",eA:"Please re-check weight, rate, or bill amount. A jeweller's bill cannot be lower than the actual metal value."}
+ en:{trust:"Check your Gold & Silver bill here before buying or selling — 100% accurate math, zero overcharging.",gold:"Gold (सोना)",silver:"Silver (चांदी)",t1:"Bill Check",t2:"New Bill",t3:"Old Exchange",t4:"Budget",lW:"Jewellery Weight",lP:"Purity / Carat",lR:"Today's 24K / Pure Rate (per 10g ₹)",live:"IBJA Live Rate ↗",note:"*Estimated 24K/Pure rate pre-filled. Enter your shop's exact rate (auto-adjusts for 22K/18K/14K).",lB:"Jeweller's Final Bill Amount (₹)",adv:"Stone Weight / Hallmark / 5% GST",lSt:"Deduct Stone Weight (in grams)",cHm:"Add Hallmark Charge (₹53.10)",cJb:"Job Work / Own Gold (5% GST)",b1:"Check Jeweller Bill",b2:"Calculate Exact Bill",lMk:"Making Charge",lOW:"Old Jewellery Weight",lOT:"Purity / Tunch (%)",lOO:"Jeweller's Offer Amount (₹) (Optional)",b3:"Check Real Melt Value",lBA:"Your Total Budget (₹)",lBM:"Estimated Making Charge (%)",b4:"Check Weight I Can Buy",tipT:"🛡️ 3-Second Smart Buyer Checklist",tp1:"✅ <b>6-Digit HUID Hallmark:</b> Always check the 6-digit HUID code and verify it on the BIS Care app.",tp2:"✅ <b>Strict 3% GST Rule:</b> Readymade jewellery attracts only 3% GST on total (Metal + Making), never 5%.",tp3:"✅ <b>Deduct Stone Weight:</b> Always deduct pearl, kundan, or stone weight before calculating gold price.",fqT:"❓ Frequently Asked Questions (FAQs)",fq1:"Is GST on gold jewellery 3% or 5%?",fa1:"Readymade gold/silver jewellery attracts strictly 3% GST on total bill. 5% applies only on Job Work making charges.",fq2:"How to catch hidden making charges in a bill?",fa2:"Use the 'Bill Check' tab—enter weight, purity, today's rate, and the jeweller's final quote to see the exact hidden making %.",fq3:"How many grams is 1 Tola (10g vs 11.664g)?",fa3:"Modern showrooms use 10g as 1 Tola, while traditional Indian jewellers use 11.664g.",uG:"Gram (g)",uT1:"Tola (10g)",uT2:"Tola (11.66g)",rM:"Metal Value",rMk:"Hidden Making Charge",rT:"Total Bill",rH:"Hallmark Charge",sh:"📲 Share Report on WhatsApp",eB:"⚠️ Invalid Bill! Amount is below Metal + 3% GST.",eA:"Even with 0% making charge, Metal + 3% GST costs more than this bill. Please re-check weight, purity, or bill."},
+ hi:{trust:"सोना-चांदी खरीदने या बेचने से पहले यहाँ बिल चेक करें — 100% सटीक हिसाब, ठगी से बचाव।",gold:"सोना (Gold)",silver:"चांदी (Silver)",t1:"बिल चेक",t2:"नया बिल",t3:"पुराना सोना",t4:"बजट से वज़न",lW:"गहने का वज़न (Weight)",lP:"शुद्धता (Purity / Carat)",lR:"आज का 24K / शुद्ध रेट (प्रति 10 ग्राम ₹)",live:"IBJA Live Rate ↗",note:"*अनुमानित 24K/शुद्ध रेट भरा है, कृपया अपनी दुकान का सही रेट डालें (22K/18K/14K अपने आप सेट होगा)।",lB:"दुकानदार ने कुल बिल कितना बताया? (₹)",adv:"पत्थर वज़न / हॉलमार्क / 5% GST",lSt:"पत्थर / नगीना वज़न घटाएं (ग्राम में)",cHm:"हॉलमार्क चार्ज जोड़ें (₹53.10)",cJb:"अपना सोना देकर बनवाया (5% GST)",b1:"बिल चेक करें",b2:"सही बिल निकालें",lMk:"मेकिंग चार्ज (Making Charge)",lOW:"पुराने गहने का वज़न",lOT:"शुद्धता / टंच (%)",lOO:"दुकानदार कितने पैसे दे रहा है? (₹) (वैकल्पिक)",b3:"असली कीमत चेक करें",lBA:"आपका कुल बजट (₹ में)",lBM:"अंदाज़न मेकिंग चार्ज (%)",b4:"कितने ग्राम आएगा?",tipT:"🛡️ 3-सेकंड ठगी से बचाव चेकलिस्ट",tp1:"✅ <b>6-डिजिट HUID हॉलमार्क:</b> गहने पर 6 अंकों का HUID कोड ज़रूर देखें और BIS Care ऐप पर वेरीफाई करें।",tp2:"✅ <b>सिर्फ 3% GST नियम:</b> रेडीमेड गहने पर (सोना + मेकिंग) के कुल बिल पर केवल 3% GST लगता है, 5% नहीं।",tp3:"✅ <b>पत्थर का वज़न (Stone Weight):</b> कुंदन या मोती वाले गहने में पत्थर का वज़न घटवाकर ही सोने का भाव लगवाएं।",fqT:"❓ ज़रूरी सवाल-जवाब (FAQs)",fq1:"सोने के बिल में GST 3% लगता है या 5%?",fa1:"रेडीमेड सोने या चांदी के गहने पर पूरे बिल पर केवल 3% GST लगता है। 5% GST केवल अपना सोना देकर बनवाने पर लगता है।",fq2:"दुकानदार का छुपा हुआ Making Charge कैसे पकड़ें?",fa2:"'बिल चेक' टैब में वज़न, शुद्धता, आज का रेट और दुकानदार का कुल बिल डालें। टूल 1 सेकंड में असली मेकिंग चार्ज (%) बता देगा।",fq3:"1 तोला कितने ग्राम का होता है (10g vs 11.664g)?",fa3:"आधुनिक शोरूम में 10 ग्राम को 1 तोला बोला जाता है, जबकि पारंपरिक बाज़ार में 1 असली तोला 11.664 ग्राम का होता है।",uG:"ग्राम (g)",uT1:"तोला (10g)",uT2:"तोला (11.66g)",rM:"असली मेटल कीमत",rMk:"छुपा मेकिंग चार्ज",rT:"कुल बिल",rH:"हॉलमार्क चार्ज",sh:"📲 WhatsApp पर परिवार को भेजें",eB:"⚠️ गलत बिल! यह अमाउंट मेटल + 3% GST से भी कम है।",eA:"0% मेकिंग चार्ज पर भी मेटल + 3% GST इससे ज़्यादा होता है। कृपया वज़न, शुद्धता या बिल दोबारा जांचें।"}
 };
 
-var P={gold:[["22K","22K (916 Hallmark)"],["24K","24K (999 Pure)"],["18K","18K (750 Stone)"],["14K","14K (585)"]],silver:[["999","999 Fine Silver"],["925","925 Sterling"],["800","800 Local"]]};
+var P={
+ gold:[["0.916","22K (916 Hallmark - 91.6%)"],["0.999","24K (999 Pure - 99.9%)"],["0.750","18K (750 Jewellery - 75.0%)"],["0.585","14K (585 Lightweight - 58.5%)"]],
+ silver:[["0.999","999 Fine Silver (99.9%)"],["0.925","925 Sterling Silver (92.5%)"],["0.800","800 Local Silver (80.0%)"]]
+};
 function f(n){return "₹"+Math.round(n).toLocaleString('en-IN');}
 function $(id){return document.getElementById(id);}
 
@@ -250,17 +283,21 @@ function init(){
   popP(); ldR();
 }
 function popP(){
-  var s=''; P[metal].forEach(function(x){s+='<option value="'+x[0]+'">'+x[1]+'</option>';});
-  $('rP').innerHTML=s; $('nP').innerHTML=s;
+  var s='', s2='';
+  P[metal].forEach(function(x){
+    s+='<option value="'+x[0]+'">'+x[1]+'</option>';
+    s2+='<option value="'+(parseFloat(x[0])*100).toFixed(1)+'">'+x[1].split(' ')[0]+'</option>';
+  });
+  $('rP').innerHTML=s; $('nP').innerHTML=s; $('bP').innerHTML=s; $('oPSel').innerHTML=s2;
 }
 function ldR(){
-  var k=metal=='gold'?'sch_g':'sch_s', v=localStorage.getItem(k)||(metal=='gold'?'117250':'950');
-  $('rR').value=v; $('nR').value=v; $('bR').value=v;
-  $('oR').value=metal=='gold'?'128000':'950'; $('oT').value=metal=='gold'?'91.6':'92.5';
+  var k=metal=='gold'?'sch_g24':'sch_s99', v=localStorage.getItem(k)||(metal=='gold'?'128000':'950');
+  ['rR','nR','oR','bR'].forEach(function(id){$(id).value=v;});
+  $('oT').value=metal=='gold'?'91.6':'92.5';
 }
 function sRate(v){
-  if(!v)return; localStorage.setItem(metal=='gold'?'sch_g':'sch_s',v);
-  ['rR','nR','bR'].forEach(function(id){if(document.activeElement.id!=id)$(id).value=v;});
+  if(!v)return; localStorage.setItem(metal=='gold'?'sch_g24':'sch_s99',v);
+  ['rR','nR','oR','bR'].forEach(function(id){if(document.activeElement.id!=id)$(id).value=v;});
 }
 function setMetal(m){
   metal=m; document.body.classList.toggle('silver',m=='silver');
@@ -290,42 +327,59 @@ function mic(id,b){
 }
 
 function cRev(sc){
-  var t=D[lang], w=parseFloat($('rW').value), u=parseFloat($('rU').value), st=parseFloat($('rSt').value)||0;
-  var r10=parseFloat($('rR').value), bl=parseFloat($('rB').value), hm=$('rHm').checked?53.1:0, jb=$('rJb').checked;
+  var t=D[lang], w=parseFloat($('rW').value), u=parseFloat($('rU').value), pur=parseFloat($('rP').value);
+  var st=parseFloat($('rSt').value)||0, r10=parseFloat($('rR').value), bl=parseFloat($('rB').value);
+  var hm=$('rHm').checked?53.1:0, jb=$('rJb').checked;
   var ng=Math.max(0,(w||0)*u-st); $('netH').textContent=st>0?'Net: '+ng.toFixed(2)+'g':'';
   if(!ng||!r10||!bl||bl<=0){$('resRev').classList.remove('on');return;}
-  var mv=ng*(r10/10), bmh=bl-hm, m=$('mRev');
-  if(!jb && bmh<mv){
+
+  var effRate10 = r10 * pur;
+  var mv = ng * (effRate10 / 10);
+  var bmh = bl - hm;
+  var minPossibleBill = jb ? mv : (mv * 1.03);
+  var m = $('mRev');
+
+  if(bmh < minPossibleBill - 1){
     m.className='mtr m-r'; m.textContent=t.eB;
-    $('bRev').innerHTML='<div class="r-row"><span>'+t.rM+' ('+ng.toFixed(2)+'g)</span><b>'+f(mv)+'</b></div><div class="r-row"><span>'+t.rT+'</span><b style="color:var(--r)">'+f(bl)+'</b></div><div class="adv-msg">⚠️ '+t.eA+'</div>';
+    $('bRev').innerHTML='<div class="r-row"><span>'+t.rM+' ('+ng.toFixed(2)+'g)</span><b>'+f(mv)+'</b></div><div class="r-row"><span>Min Bill (with 3% GST)</span><b>'+f(minPossibleBill+hm)+'</b></div><div class="r-row"><span>Entered Bill</span><b style="color:var(--r)">'+f(bl)+'</b></div><div class="adv-msg">⚠️ '+t.eA+'</div>';
     $('resRev').classList.add('on'); if(sc)$('resRev').scrollIntoView({behavior:'smooth',block:'nearest'}); return;
   }
+
   var gst, mk, mp;
   if(jb){mk=bmh/1.05; gst=bmh-mk;}else{var pg=bmh/1.03; gst=bmh-pg; mk=pg-mv;}
-  mp=(mk/mv)*100; var adv='';
-  if(mp<0){m.className='mtr m-r';m.textContent=t.eB;adv=t.eA;}
-  else if(mp<=12){m.className='mtr m-g';m.textContent=(lang=='hi'?'🟢 सही दाम है! (मेकिंग: ':'🟢 Fair Price! (Making: ')+mp.toFixed(1)+'%)';adv=lang=='hi'?'यह मेकिंग चार्ज बाज़ार के हिसाब से ठीक है।':'Fair making charge as per market.';}
+  mp = Math.max(0, (mk / mv) * 100);
+  var adv='';
+  if(mp<=12){m.className='mtr m-g';m.textContent=(lang=='hi'?'🟢 सही दाम है! (मेकिंग: ':'🟢 Fair Price! (Making: ')+mp.toFixed(1)+'%)';adv=lang=='hi'?'यह मेकिंग चार्ज बाज़ार के हिसाब से बिल्कुल ठीक है।':'Fair making charge as per market standards.';}
   else if(mp<=18){m.className='mtr m-y';m.textContent=(lang=='hi'?'🟡 थोड़ा ज़्यादा है! (मेकिंग: ':'🟡 Slightly High! (Making: ')+mp.toFixed(1)+'%)';var sv=((mp-11)/100)*mv;adv=lang=='hi'?'आप करीब '+f(sv)+' कम करवा सकते हैं।':'Try negotiating around '+f(sv)+' off.';}
   else{m.className='mtr m-r';m.textContent=(lang=='hi'?'🔴 बहुत ज़्यादा चार्ज! (मेकिंग: ':'🔴 Very High! (Making: ')+mp.toFixed(1)+'%)';var sv2=((mp-12)/100)*mv;adv=lang=='hi'?'सावधान! आप '+f(sv2)+' तक बचा सकते हैं।':'Alert! You can save up to '+f(sv2)+'.';}
-  waTxt='⚖️ *SonaChandiHisab*\nWeight: '+ng.toFixed(2)+'g\nMetal: '+f(mv)+'\nMaking: '+f(mk)+' ('+mp.toFixed(1)+'%)\nGST: '+f(gst)+'\nTotal: '+f(bl)+'\nCheck free: '+location.href;
+
+  waTxt='⚖️ *SonaChandiHisab*\nNet Weight: '+ng.toFixed(2)+'g\nMetal Value: '+f(mv)+'\nMaking: '+f(mk)+' ('+mp.toFixed(1)+'%)\nGST: '+f(gst)+'\nTotal Bill: '+f(bl)+'\nCheck free: '+location.href;
   $('bRev').innerHTML='<div class="r-row"><span>'+t.rM+' ('+ng.toFixed(2)+'g)</span><b>'+f(mv)+'</b></div><div class="r-row"><span>'+t.rMk+' ('+mp.toFixed(1)+'%)</span><b>'+f(mk)+'</b></div><div class="r-row"><span>GST ('+(jb?'5%':'3%')+')</span><b>'+f(gst)+'</b></div>'+(hm?'<div class="r-row"><span>'+t.rH+'</span><b>₹53</b></div>':'')+'<div class="r-row tot"><span>'+t.rT+'</span><span>'+f(bl)+'</span></div><div class="adv-msg">💡 '+adv+'</div><button class="wa" onclick="shRep()">'+t.sh+'</button>';
   $('resRev').classList.add('on'); if(sc)$('resRev').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 function cNew(sc){
-  var t=D[lang], w=parseFloat($('nW').value), u=parseFloat($('nU').value), st=parseFloat($('nSt').value)||0;
-  var r10=parseFloat($('nR').value), mk=parseFloat($('nMk').value)||0, mt=$('nMt').value, hm=$('nHm').checked?53.1:0;
+  var t=D[lang], w=parseFloat($('nW').value), u=parseFloat($('nU').value), pur=parseFloat($('nP').value);
+  var st=parseFloat($('nSt').value)||0, r10=parseFloat($('nR').value), mk=parseFloat($('nMk').value)||0;
+  var mt=$('nMt').value, hm=$('nHm').checked?53.1:0;
   var ng=Math.max(0,(w||0)*u-st); if(!ng||!r10){$('resNew').classList.remove('on');return;}
-  var mv=ng*(r10/10), mr=mt=='pct'?(mv*mk/100):(ng*mk), gst=(mv+mr)*0.03, tot=mv+mr+gst+hm;
+  var mv = ng * ((r10 * pur) / 10);
+  var mr = mt=='pct' ? (mv * mk / 100) : (ng * mk);
+  var gst = (mv + mr) * 0.03;
+  var tot = mv + mr + gst + hm;
   waTxt='⚖️ *SonaChandiHisab New Bill*\nWeight: '+ng.toFixed(2)+'g\nMetal: '+f(mv)+'\nMaking: '+f(mr)+'\n3% GST: '+f(gst)+'\nTotal: '+f(tot)+'\n'+location.href;
   $('bNew').innerHTML='<div class="r-row"><span>'+t.rM+' ('+ng.toFixed(2)+'g)</span><b>'+f(mv)+'</b></div><div class="r-row"><span>'+(lang=='hi'?'मेकिंग चार्ज':'Making Charge')+'</span><b>'+f(mr)+'</b></div><div class="r-row"><span>3% GST</span><b>'+f(gst)+'</b></div>'+(hm?'<div class="r-row"><span>'+t.rH+'</span><b>₹53</b></div>':'')+'<div class="r-row tot"><span>'+t.rT+'</span><span>'+f(tot)+'</span></div><button class="wa" onclick="shRep()">'+t.sh+'</button>';
   $('resNew').classList.add('on'); if(sc)$('resNew').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 function cOld(sc){
-  var w=parseFloat($('oW').value), tn=parseFloat($('oT').value), r10=parseFloat($('oR').value), ofr=parseFloat($('oO').value)||0;
-  if(!w||!tn||!r10){$('resOld').classList.remove('on');return;}
-  var pg=w*(tn/100), mv=pg*(r10/10), m=$('mOld'), dh='';
+  var w=parseFloat($('oW').value), u=parseFloat($('oU').value), tn=parseFloat($('oT').value);
+  var r10=parseFloat($('oR').value), ofr=parseFloat($('oO').value)||0;
+  var totalG = (w||0) * u;
+  if(!totalG||!tn||!r10){$('resOld').classList.remove('on');return;}
+  var pg = totalG * (tn / 100);
+  var mv = pg * (r10 / 10);
+  var m = $('mOld'), dh = '';
   if(ofr>0){
     var ls=mv-ofr, lp=(ls/mv)*100; m.style.display='block';
     if(lp<=2){m.className='mtr m-g';m.textContent=(lang=='hi'?'🟢 बढ़िया ऑफर! कटौती: ':'🟢 Great Offer! Loss: ')+lp.toFixed(1)+'%';}
@@ -333,32 +387,23 @@ function cOld(sc){
     else{m.className='mtr m-r';m.textContent=(lang=='hi'?'🔴 ज़्यादा कटौती! ':'🔴 High Deduction! ')+lp.toFixed(1)+'%';}
     dh='<div class="r-row"><span>'+(lang=='hi'?'कटौती':'Deduction')+'</span><b style="color:var(--r)">'+f(ls)+' ('+lp.toFixed(1)+'%)</b></div>';
   }else{m.style.display='none';}
-  $('bOld').innerHTML='<div class="r-row"><span>'+(lang=='hi'?'शुद्ध वज़न':'Pure Weight')+' ('+tn+'%)</span><b>'+pg.toFixed(2)+' g</b></div><div class="r-row tot"><span>'+(lang=='hi'?'असली कीमत':'Melt Value')+'</span><span>'+f(mv)+'</span></div>'+dh;
+  $('bOld').innerHTML='<div class="r-row"><span>'+(lang=='hi'?'कुल वज़न':'Total Weight')+'</span><b>'+totalG.toFixed(2)+' g</b></div><div class="r-row"><span>'+(lang=='hi'?'शुद्ध मेटल वज़न':'Pure Metal Weight')+' ('+tn+'%)</span><b>'+pg.toFixed(2)+' g</b></div><div class="r-row tot"><span>'+(lang=='hi'?'असली कीमत':'Real Melt Value')+'</span><span>'+f(mv)+'</span></div>'+dh;
   $('resOld').classList.add('on'); if(sc)$('resOld').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 function cBud(sc){
-  var b=parseFloat($('bA').value), r10=parseFloat($('bR').value), mk=parseFloat($('bM').value)||0;
+  var b=parseFloat($('bA').value), pur=parseFloat($('bP').value), r10=parseFloat($('bR').value), mk=parseFloat($('bM').value)||0;
   if(!b||!r10){$('resBud').classList.remove('on');return;}
-  var gr=((b/1.03)/(1+mk/100))/(r10/10);
+  var effRate10 = r10 * pur;
+  var gr = ((b / 1.03) / (1 + mk / 100)) / (effRate10 / 10);
   $('bBud').innerHTML='<div class="r-row tot"><span>'+(lang=='hi'?'मिलेगा (वज़न)':'Est. Weight')+'</span><span>'+gr.toFixed(2)+' g</span></div><div class="r-row"><span>Tola (10g)</span><b>'+(gr/10).toFixed(2)+' Tola</b></div><div class="r-row"><span>3% GST + '+mk+'% Making</span><b>'+f(b)+'</b></div>';
   $('resBud').classList.add('on'); if(sc)$('resBud').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
-function openWA(txt){
-  var url = 'https://' + 'wa.me/?text=' + encodeURIComponent(txt);
-  window.open(url, '_blank');
-}
-function shRep(){
-  if(navigator.share){navigator.share({title:'SonaChandiHisab',text:waTxt}).catch(function(){openWA(waTxt);});}
-  else{openWA(waTxt);}
-}
-function shareWeb(){
-  var t='⚖️ सोना-चांदी खरीदने से पहले 5 सेकंड में बिल और छुपा मेकिंग चार्ज चेक करें (100% फ्री): '+location.href;
-  if(navigator.share){navigator.share({title:'SonaChandiHisab',text:t,url:location.href}).catch(function(){openWA(t);});}
-  else{openWA(t);}
-}
-var MD={a:['About SonaChandiHisab','SonaChandiHisab एक 100% फ्री, Made in India वेब टूल है, जिसे आम ग्राहकों को सोने-चांदी के बिल, मेकिंग चार्ज और 3% GST का सही हिसाब समझाने के लिए बनाया गया है।'],p:['Privacy Policy','हम आपका कोई भी पर्सनल डेटा, बिल या मोबाइल नंबर सेव नहीं करते। सारी गणना केवल आपके ब्राउज़र में होती है।'],d:['Disclaimer','यह गणना जानकारी के लिए है। सोने-चांदी के भाव शहर और दुकान के अनुसार बदल सकते हैं। अंतिम भुगतान से पहले पक्के बिल से मिलान करें।']};
+function openWA(txt){window.open('https://'+'wa.me/?text='+encodeURIComponent(txt),'_blank');}
+function shRep(){if(navigator.share){navigator.share({title:'SonaChandiHisab',text:waTxt}).catch(function(){openWA(waTxt);});}else{openWA(waTxt);}}
+function shareWeb(){var t='⚖️ Check Gold & Silver bills, hidden making charges & 3% GST in 5 seconds (100% Free): '+location.href;if(navigator.share){navigator.share({title:'SonaChandiHisab',text:t,url:location.href}).catch(function(){openWA(t);});}else{openWA(t);}}
+var MD={a:['About SonaChandiHisab','SonaChandiHisab is a 100% Free, Made in India web tool designed to help Indian jewellery buyers check exact 24K/22K/18K/14K gold & silver bills, hidden making charges, and 3% GST.'],p:['Privacy Policy','We do not store any personal data, bills, or phone numbers on any server. All calculations happen locally in your browser.'],d:['Disclaimer','Calculations are for informational purposes. Live rates vary by city and jeweller. Always verify with your jeweller’s official tax invoice before final payment.']};
 function oMdl(k){$('mTit').textContent=MD[k][0];$('mTxt').textContent=MD[k][1];$('iMdl').classList.add('on');}
 function cMdl(){$('iMdl').classList.remove('on');}
 init();
