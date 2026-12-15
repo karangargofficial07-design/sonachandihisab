@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SonaChandiHisab — Gold & Silver Bill, Making Charge & 3% GST Checker India</title>
+  <meta name="description" content="दुकानदार के बिल में छुपा मेकिंग चार्ज 5 सेकंड में पकड़ें। 22K/24K Gold & Silver का सही बिल, 3% GST, पत्थर का वज़न (Stone Weight), पुराना सोना और तोला-ग्राम का 100% सटीक हिसाब — बिल्कुल फ्री।" />
+  <meta name="keywords" content="gold making charge calculator, gold bill checker india, sone ka hisab, 3 percent gst gold calculator, reverse gold bill check, old gold exchange calculator, tola to gram, silver bill calculator" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- OpenGraph for WhatsApp / Social Preview -->
+  <meta property="og:title" content="SonaChandiHisab — सोने-चांदी का बिल चेक करें और ठगी से बचें" />
+  <meta property="og:description" content="5 सेकंड में दुकानदार का छुपा मेकिंग चार्ज, 3% GST और असली बिल चेक करें। 100% फ्री, बिना लॉगिन।" />
+  <meta property="og:type" content="website" />
+
+  <!-- Technical SEO: WebApplication & FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SonaChandiHisab",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "description": "Free Indian Gold and Silver Reverse Bill Checker, Making Charge Calculator, 3% GST Breakdown, Stone Weight Deduction, and Old Gold Exchange Calculator."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "सोने के बिल में GST 3% लगता है या 5%?",
+        "acceptedAnswer": { "@type": "Answer", "text": "रेडीमेड सोने या चांदी के गहने खरीदने पर पूरे बिल (सोना + मेकिंग चार्ज) पर केवल 3% GST (1.5% CGST + 1.5% SGST) लगता है। 5% GST केवल तब लगता है जब आप अपना पुराना सोना देकर नया गहना बनवाते हैं (सिर्फ मेकिंग चार्ज पर)।" }
+      },
+      {
+        "@type": "Question",
+        "name": "1 तोला कितने ग्राम का होता है?",
+        "acceptedAnswer": { "@type": "Answer", "text": "आधुनिक शोरूम में 10 ग्राम को 1 तोला माना जाता है, जबकि पारंपरिक भारतीय बाज़ार में 1 असली तोला 11.664 ग्राम का होता है।" }
+      },
+      {
+        "@type": "Question",
+        "name": "दुकानदार का छुपा हुआ Making Charge कैसे चेक करें?",
+        "acceptedAnswer": { "@type": "Answer", "text": "फाइनल बिल को 1.03 से भाग देकर 3% GST हटाएं, फिर उसमें से सोने की असली कीमत घटाएं। बची हुई राशि ही आपका मेकिंग चार्ज है।" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --primary: #D97706;
+      --primary-dark: #B45309;
+      --primary-soft: #FEF3C7;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --yellow: #B45309;
+      --yellow-bg: #FEF3C7;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body.silver-mode {
+      --primary: #475569;
+      --primary-dark: #334155;
+      --primary-soft: #F1F5F9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+
+    .container { max-width: 520px; margin: 0 auto; padding: 14px; }
+
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; color: var(--text); letter-spacing: -0.3px; display: flex; align-items: center; gap: 6px; }
+    .brand p { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+    .lang-btn { background: var(--card); border: 1.5px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .lang-btn:active { transform: scale(0.96); }
+
+    /* Metal Switch */
+    .metal-switch { display: grid; grid-template-columns: 1fr 1fr; background: #E2E8F0; padding: 4px; border-radius: 14px; margin-bottom: 12px; }
+    .metal-btn { border: none; background: transparent; padding: 9px; border-radius: 11px; font-size: 0.9rem; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .metal-btn.active { background: var(--card); color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    /* Tabs */
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .tab-btn { background: var(--card); border: 1.5px solid var(--border); border-radius: 12px; padding: 8px 4px; font-size: 0.73rem; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; transition: 0.2s; }
+    .tab-btn.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
+
+    /* Main Card */
+    .card { background: var(--card); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 16px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Inputs */
+    .field { margin-bottom: 14px; }
+    .field-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .live-link { font-size: 0.74rem; color: var(--primary-dark); font-weight: 700; text-decoration: none; background: var(--primary-soft); padding: 2px 8px; border-radius: 8px; }
+
+    .input-row { display: flex; gap: 8px; }
+    .input-wrap { position: relative; flex: 1; display: flex; align-items: center; }
+    .input-wrap input, .input-wrap select {
+      width: 100%; padding: 11px 38px 11px 12px; border: 1.5px solid var(--border); border-radius: 12px;
+      font-size: 0.98rem; font-weight: 600; color: var(--text); background: #FFF; outline: none; transition: 0.2s;
+    }
+    .input-wrap select { padding-right: 10px; }
+    .input-wrap input:focus, .input-wrap select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    .mic-btn {
+      position: absolute; right: 6px; background: transparent; border: none; width: 30px; height: 30px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--muted); transition: 0.2s;
+    }
+    .mic-btn:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    .mic-btn.listening { background: #FEE2E2; color: #DC2626; animation: pulse 1s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+    .unit-select { width: 125px; flex: none; }
+
+    /* Advanced Toggle */
+    .adv-toggle { background: none; border: none; color: var(--primary-dark); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+    .adv-box { display: none; background: #F8FAFC; border: 1px dashed var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+    .adv-box.open { display: block; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; margin-top: 8px; cursor: pointer; }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    /* Primary Button */
+    .calc-btn {
+      width: 100%; background: var(--primary); color: #FFF; border: none; padding: 13px; border-radius: 12px;
+      font-size: 1rem; font-weight: 800; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .calc-btn:hover { background: var(--primary-dark); }
+    .calc-btn:active { transform: scale(0.98); }
+
+    /* Result Box */
+    .result-card { display: none; margin-top: 16px; border-radius: 14px; border: 1.5px solid var(--border); overflow: hidden; }
+    .result-card.show { display: block; }
+    .meter-banner { padding: 12px 14px; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+    .meter-green { background: var(--green-bg); color: var(--green); }
+    .meter-yellow { background: var(--yellow-bg); color: var(--yellow); }
+    .meter-red { background: var(--red-bg); color: var(--red); }
+
+    .result-body { padding: 14px; background: #FFF; }
+    .res-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.88rem; border-bottom: 1px solid #F1F5F9; }
+    .res-row:last-child { border-bottom: none; }
+    .res-row.total { font-size: 1rem; font-weight: 800; color: var(--text); border-top: 1.5px solid var(--border); margin-top: 6px; padding-top: 10px; }
+    .advice-box { margin-top: 10px; padding: 10px; background: #F8FAFC; border-radius: 10px; font-size: 0.8rem; color: var(--text); border-left: 3px solid var(--primary); }
+
+    .wa-btn {
+      width: 100%; margin-top: 12px; background: #16A34A; color: #FFF; border: none; padding: 11px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* Checklist & SEO FAQs */
+    .section-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+    .tips-list { list-style: none; font-size: 0.82rem; color: var(--muted); display: grid; gap: 8px; }
+    .tips-list li { background: #F8FAFC; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); color: var(--text); }
+
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; }
+    summary { font-size: 0.85rem; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: "+"; font-size: 1.1rem; color: var(--primary); }
+    details[open] summary::after { content: "−"; }
+    details p { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+
+    /* Footer */
+    .footer { text-align: center; margin-top: 20px; font-size: 0.78rem; color: var(--muted); }
+    .footer-links { display: flex; justify-content: center; gap: 14px; margin-bottom: 8px; }
+    .footer-links button { background: none; border: none; color: var(--primary-dark); font-weight: 700; cursor: pointer; font-size: 0.78rem; }
+
+    /* Modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 99; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #FFF; max-width: 440px; width: 100%; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .modal h3 { font-size: 1rem; margin-bottom: 10px; }
+    .modal p { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+    .modal-close { background: var(--primary); color: #FFF; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; float: right; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <h1>⚖️ SonaChandiHisab</h1>
+      <p id="tagline">सोने-चांदी का सही बिल, मेकिंग चार्ज और ठगी से बचाव</p>
+    </div>
+    <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN / हिंदी</button>
+  </header>
+
+  <!-- Metal Switch -->
+  <div class="metal-switch">
+    <button class="metal-btn active" id="btnGold" onclick="setMetal('gold')">🟡 <span data-t="gold">सोना (Gold)</span></button>
+    <button class="metal-btn" id="btnSilver" onclick="setMetal('silver')">⚪ <span data-t="silver">चांदी (Silver)</span></button>
+  </div>
+
+  <!-- 4 Clean Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('reverse', this)" data-t="tabReverse">बिल चेक</button>
+    <button class="tab-btn" onclick="switchTab('newbill', this)" data-t="tabNew">नया बिल</button>
+    <button class="tab-btn" onclick="switchTab('exchange', this)" data-t="tabOld">पुराना सोना</button>
+    <button class="tab-btn" onclick="switchTab('budget', this)" data-t="tabBudget">बजट से वज़न</button>
+  </div>
+
+  <!-- MAIN CALCULATOR CARD -->
+  <main class="card">
+
+    <!-- TAB 1: REVERSE BILL CHECKER (MAIN USP) -->
+    <section id="tab-reverse" class="tab-panel active">
+      <div class="field">
+        <div class="field-header">
+          <label data-t="lblWeight">गहने का वज़न (Weight)</label>
+          <span style="font-size:0.74rem;color:var(--muted);" id="netWeightHint"></span>
+        </div>
+        <div class="input-row">
+          <div class="input-wrap">
+            <input type="number" id="revWeight" placeholder="जैसे: 10" step="any" oninput="calcReverse()" />
+            <button class="mic-btn" onclick="startVoice('revWeight', this)" title="बोलकर लिखें">🎤</button>
+          </div>
+          <div class="input-wrap unit-select">
+            <select id="revUnit" onchange="calcReverse()">
+              <option value="1" data-t="uGram">ग्राम (g)</option>
+              <option value="10" data-t="uTola10">तोला (10g)</option>
+              <option value="11.664" data-t="uTola11">तोला (11.66g)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label data-t="lblPurity">शुद्धता (Purity / Carat)</label>
+        </div>
+        <div class="input-wrap">
+          <select id="revPurity" onchange="calcReverse()"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label data-t="lblRate">आज का रेट (प्रति 10 ग्राम ₹)</label>
+          <a id="liveRateLink1" href="https://google.com" target="_blank" rel="noopener" class="live-link" data-t="liveRate">Live Rate देखें ↗</a>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="revRate" placeholder="जैसे: 117250" step="any" oninput="saveRate(this.value); calcReverse();" />
+          <button class="mic-btn" onclick="startVoice('revRate', this)" title="बोलकर लिखें">🎤</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label data-t="lblJewellerBill">दुकानदार ने कुल बिल कितना बताया? (₹)</label>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="revBill" placeholder="जैसे: 138000" step="any" oninput="calcReverse()" />
+          <button class="mic-btn" onclick="startVoice('revBill', this)" title="बोलकर लिखें">🎤</button>
+        </div>
+      </div>
+
+      <!-- Hidden Advanced Options -->
+      <button class="adv-toggle" onclick="toggleAdv('advRev')">➕ <span data-t="advBtn">पत्थर वज़न / हॉलमार्क / 5% GST</span></button>
+      <div id="advRev" class="adv-box">
+        <div class="field" style="margin-bottom:8px;">
+          <label data-t="lblStone">पत्थर / नगीना वज़न घटाएं (ग्राम में)</label>
+          <div class="input-wrap" style="margin-top:4px;">
+            <input type="number" id="revStone" placeholder="0" step="any" oninput="calcReverse()" />
+            <button class="mic-btn" onclick="startVoice('revStone', this)">🎤</button>
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="revHallmark" onchange="calcReverse()" />
+          <span data-t="chkHallmark">हॉलमार्क चार्ज जोड़ें (₹53.10 प्रति पीस)</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="revJobWork" onchange="calcReverse()" />
+          <span data-t="chkJob">अपना सोना देकर बनवाया (मेकिंग पर 5% GST)</span>
+        </label>
+      </div>
+
+      <button class="calc-btn" onclick="calcReverse(true)" data-t="btnCheck">बिल चेक करें</button>
+
+      <!-- Result -->
+      <div id="revResult" class="result-card">
+        <div id="revMeter" class="meter-banner"></div>
+        <div class="result-body" id="revBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NEW BILL CALCULATOR -->
+    <section id="tab-newbill" class="tab-panel">
+      <div class="field">
+        <div class="field-header"><label data-t="lblWeight">गहने का वज़न (Weight)</label></div>
+        <div class="input-row">
+          <div class="input-wrap">
+            <input type="number" id="newWeight" placeholder="जैसे: 10" step="any" oninput="calcNewBill()" />
+            <button class="mic-btn" onclick="startVoice('newWeight', this)">🎤</button>
+          </div>
+          <div class="input-wrap unit-select">
+            <select id="newUnit" onchange="calcNewBill()">
+              <option value="1" data-t="uGram">ग्राम (g)</option>
+              <option value="10" data-t="uTola10">तोला (10g)</option>
+              <option value="11.664" data-t="uTola11">तोला (11.66g)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header"><label data-t="lblPurity">शुद्धता (Purity)</label></div>
+        <div class="input-wrap"><select id="newPurity" onchange="calcNewBill()"></select></div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label data-t="lblRate">आज का रेट (प्रति 10 ग्राम ₹)</label>
+          <a id="liveRateLink2" href="https://google.com" target="_blank" rel="noopener" class="live-link" data-t="liveRate">Live Rate देखें ↗</a>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="newRate" placeholder="जैसे: 117250" step="any" oninput="saveRate(this.value); calcNewBill();" />
+          <button class="mic-btn" onclick="startVoice('newRate', this)">🎤</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header"><label data-t="lblMaking">मेकिंग चार्ज (Making Charge)</label></div>
+        <div class="input-row">
+          <div class="input-wrap">
+            <input type="number" id="newMaking" placeholder="जैसे: 10" step="any" oninput="calcNewBill()" />
+            <button class="mic-btn" onclick="startVoice('newMaking', this)">🎤</button>
+          </div>
+          <div class="input-wrap unit-select">
+            <select id="newMakingType" onchange="calcNewBill()">
+              <option value="pct">% (प्रतिशत)</option>
+              <option value="pergram">₹ / ग्राम</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button class="adv-toggle" onclick="toggleAdv('advNew')">➕ <span data-t="advBtn">पत्थर वज़न / हॉलमार्क</span></button>
+      <div id="advNew" class="adv-box">
+        <div class="field" style="margin-bottom:8px;">
+          <label data-t="lblStone">पत्थर / नगीना वज़न घटाएं (ग्राम में)</label>
+          <div class="input-wrap" style="margin-top:4px;">
+            <input type="number" id="newStone" placeholder="0" step="any" oninput="calcNewBill()" />
+            <button class="mic-btn" onclick="startVoice('newStone', this)">🎤</button>
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="newHallmark" onchange="calcNewBill()" />
+          <span data-t="chkHallmark">हॉलमार्क चार्ज जोड़ें (₹53.10)</span>
+        </label>
+      </div>
+
+      <button class="calc-btn" onclick="calcNewBill(true)" data-t="btnNewCalc">सही बिल निकालें</button>
+      <div id="newResult" class="result-card"><div class="result-body" id="newBody"></div></div>
+    </section>
+
+    <!-- TAB 3: OLD GOLD / SILVER EXCHANGE -->
+    <section id="tab-exchange" class="tab-panel">
+      <div class="field">
+        <div class="field-header"><label data-t="lblOldWeight">पुराने गहने का वज़न (ग्राम में)</label></div>
+        <div class="input-wrap">
+          <input type="number" id="oldWeight" placeholder="जैसे: 15" step="any" oninput="calcExchange()" />
+          <button class="mic-btn" onclick="startVoice('oldWeight', this)">🎤</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header"><label data-t="lblTunch">शुद्धता / टंच (Purity %)</label></div>
+        <div class="input-wrap">
+          <input type="number" id="oldTunch" value="91.6" placeholder="22K = 91.6%, 18K = 75%" step="any" oninput="calcExchange()" />
+          <button class="mic-btn" onclick="startVoice('oldTunch', this)">🎤</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label data-t="lblRate24">आज का 24K / शुद्ध रेट (प्रति 10 ग्राम ₹)</label>
+          <a id="liveRateLink3" href="https://google.com" target="_blank" rel="noopener" class="live-link" data-t="liveRate">Live Rate देखें ↗</a>
+        </div>
+        <div class="input-wrap">
+          <input type="number" id="oldRate" placeholder="जैसे: 128000" step="any" oninput="calcExchange()" />
+          <button class="mic-btn" onclick="startVoice('oldRate', this)">🎤</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header"><label data-t="lblOffer">दुकानदार कितने पैसे दे रहा है? (₹) (वैकल्पिक)</label></div>
+        <div class="input-wrap">
+          <input type="number" id="oldOffer" placeholder="जैसे: 165000" step="any" oninput="calcExchange()" />
+          <button class="mic-btn" onclick="startVoice('oldOffer', this)">🎤</button>
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="calcExchange(true)" data-t="btnOldCalc">असली कीमत चेक करें</button>
+      <div id="oldResult" class="result-card">
+        <div id="oldMeter" class="meter-banner" style="display:none;"></div>
+        <div class="result-body" id="oldBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BUDGET TO WEIGHT -->
+    <section id="tab-budget" class="tab-panel">
+      <div class="field">
+        <div class="field-header"><label data-t="lblBudget">आपका कुल बजट (₹ में)</label></div>
+        <div class="input-wrap">
+          <input type="number" id="budAmount" placeholder="जैसे: 50000" step="any" oninput="calcBudget()" />
+          <button class="mic-btn" onclick="startVoice('budAmount', this)">🎤</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header"><label data-t="lblRate">आज का रेट (प्रति 10 ग्राम ₹)</label></div>
+        <div class="input-wrap">
+          <input type="number" id="budRate" placeholder="जैसे: 117250" step="any" oninput="saveRate(this.value); calcBudget();" />
+          <button class="mic-btn" onclick="startVoice('budRate', this)">🎤</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header"><label data-t="lblEstMaking">अंदाज़न मेकिंग चार्ज (%)</label></div>
+        <div class="input-wrap">
+          <input type="number" id="budMaking" value="10" step="any" oninput="calcBudget()" />
+          <button class="mic-btn" onclick="startVoice('budMaking', this)">🎤</button>
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="calcBudget(true)" data-t="btnBudCalc">कितने ग्राम आएगा?</button>
+      <div id="budResult" class="result-card"><div class="result-body" id="budBody"></div></div>
+    </section>
+
+  </main>
+
+  <!-- 3-Second Thagi Bachav Checklist -->
+  <section class="card">
+    <h2 class="section-title" data-t="tipsTitle">🛡️ 3-सेकंड ठगी से बचाव चेकलिस्ट</h2>
+    <ul class="tips-list">
+      <li data-t="tip1">✅ <b>6-डिजिट HUID हॉलमार्क:</b> गहने पर 6 अंकों का HUID कोड ज़रूर देखें और BIS Care ऐप पर वेरीफाई करें।</li>
+      <li data-t="tip2">✅ <b>सिर्फ 3% GST नियम:</b> रेडीमेड गहने पर (सोना + मेकिंग) के कुल बिल पर केवल 3% GST लगता है, 5% नहीं।</li>
+      <li data-t="tip3">✅ <b>पत्थर का वज़न (Stone Weight):</b> कुंदन या मोती वाले गहने में पत्थर का वज़न घटवाकर ही सोने का भाव लगवाएं।</li>
+    </ul>
+  </section>
+
+  <!-- Collapsible SEO FAQs -->
+  <section style="margin-bottom: 16px;">
+    <h2 class="section-title" style="padding-left:4px;" data-t="faqTitle">❓ ज़रूरी सवाल-जवाब (FAQs)</h2>
+    <details>
+      <summary data-t="fq1">सोने के बिल में GST 3% लगता है या 5%?</summary>
+      <p data-t="fa1">भारत में रेडीमेड सोने या चांदी के गहने खरीदने पर पूरे बिल (मेटल + मेकिंग चार्ज) पर केवल 3% GST (1.5% CGST + 1.5% SGST) लगता है। 5% GST केवल तब लगता है जब आप अपना पुराना सोना देकर नया गहना बनवाते हैं (सिर्फ मेकिंग पर)।</p>
+    </details>
+    <details>
+      <summary data-t="fq2">दुकानदार का छुपा हुआ Making Charge कैसे पकड़ें?</summary>
+      <p data-t="fa2">ऊपर दिए गए 'बिल चेक' टैब में वज़न, आज का रेट और दुकानदार का बताया कुल अमाउंट डालें। टूल 1 सेकंड में 3% GST और सोने की कीमत हटाकर असली मेकिंग चार्ज (%) बता देगा।</p>
+    </details>
+    <details>
+      <summary data-t="fq3">1 तोला कितने ग्राम का होता है (10g vs 11.664g)?</summary>
+      <p data-t="fa3">आधुनिक शोरूम में 10 ग्राम को 1 तोला बोला जाता है, लेकिन पारंपरिक बाज़ार में 1 असली तोला 11.664 ग्राम का होता है। हमारे टूल में दोनों ऑप्शन मौजूद हैं।</p>
+    </details>
+  </section>
+
+  <!-- Professional Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <button onclick="openModal('about')" data-t="fAbout">About Us</button>
+      <button onclick="openModal('privacy')" data-t="fPrivacy">Privacy Policy</button>
+      <button onclick="openModal('disclaimer')" data-t="fDisc">Disclaimer</button>
+    </div>
+    <p>© 2026 SonaChandiHisab. Built for Indian Jewellery Buyers.</p>
+  </footer>
+</div>
+
+<!-- Info Modal -->
+<div class="modal-bg" id="infoModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+    <div style="clear:both;"></div>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'hi';
+  let currentMetal = 'gold';
+  let lastWaText = '';
+
+  const i18n = {
+    hi: {
+      tagline: "सोने-चांदी का सही बिल, मेकिंग चार्ज और ठगी से बचाव",
+      gold: "सोना (Gold)", silver: "चांदी (Silver)",
+      tabReverse: "बिल चेक", tabNew: "नया बिल", tabOld: "पुराना सोना", tabBudget: "बजट से वज़न",
+      lblWeight: "गहने का वज़न (Weight)", lblPurity: "शुद्धता (Purity)",
+      lblRate: "आज का रेट (प्रति 10 ग्राम ₹)", liveRate: "Live Rate देखें ↗",
+      lblJewellerBill: "दुकानदार ने कुल बिल कितना बताया? (₹)",
+      advBtn: "पत्थर वज़न / हॉलमार्क / 5% GST", lblStone: "पत्थर / नगीना वज़न घटाएं (ग्राम में)",
+      chkHallmark: "हॉलमार्क चार्ज जोड़ें (₹53.10 प्रति पीस)",
+      chkJob: "अपना सोना देकर बनवाया (मेकिंग पर 5% GST)",
+      btnCheck: "बिल चेक करें", btnNewCalc: "सही बिल निकालें",
+      lblMaking: "मेकिंग चार्ज (Making Charge)",
+      lblOldWeight: "पुराने गहने का वज़न (ग्राम में)", lblTunch: "शुद्धता / टंच (Purity %)",
+      lblRate24: "आज का 24K / शुद्ध रेट (प्रति 10 ग्राम ₹)",
+      lblOffer: "दुकानदार कितने पैसे दे रहा है? (₹) (वैकल्पिक)",
+      btnOldCalc: "असली कीमत चेक करें",
+      lblBudget: "आपका कुल बजट (₹ में)", lblEstMaking: "अंदाज़न मेकिंग चार्ज (%)",
+      btnBudCalc: "कितने ग्राम आएगा?",
+      tipsTitle: "🛡️ 3-सेकंड ठगी से बचाव चेकलिस्ट",
+      faqTitle: "❓ ज़रूरी सवाल-जवाब (FAQs)",
+      uGram: "ग्राम (g)", uTola10: "तोला (10g)", uTola11: "तोला (11.66g)"
+    },
+    en: {
+      tagline: "Gold & Silver Bill, Making Charge & 3% GST Checker",
+      gold: "Gold", silver: "Silver",
+      tabReverse: "Bill Check", tabNew: "New Bill", tabOld: "Old Exchange", tabBudget: "Budget",
+      lblWeight: "Jewellery Weight", lblPurity: "Purity / Carat",
+      lblRate: "Today's Rate (per 10g ₹)", liveRate: "Check Live Rate ↗",
+      lblJewellerBill: "Jeweller's Final Bill Amount (₹)",
+      advBtn: "Stone Weight / Hallmark / 5% GST", lblStone: "Deduct Stone Weight (in grams)",
+      chkHallmark: "Add Hallmark Charge (₹53.10/piece)",
+      chkJob: "Job Work / Own Gold (5% GST on making)",
+      btnCheck: "Check Jeweller Bill", btnNewCalc: "Calculate Exact Bill",
+      lblMaking: "Making Charge",
+      lblOldWeight: "Old Jewellery Weight (in grams)", lblTunch: "Purity / Tunch (%)",
+      lblRate24: "Today's Pure 24K/999 Rate (per 10g ₹)",
+      lblOffer: "Jeweller's Offer Amount (₹) (Optional)",
+      btnOldCalc: "Check Real Melt Value",
+      lblBudget: "Your Total Budget (₹)", lblEstMaking: "Estimated Making Charge (%)",
+      btnBudCalc: "Check Weight I Can Buy",
+      tipsTitle: "🛡️ 3-Second Smart Buyer Checklist",
+      faqTitle: "❓ Frequently Asked Questions (FAQs)",
+      uGram: "Gram (g)", uTola10: "Tola (10g)", uTola11: "Tola (11.66g)"
+    }
+  };
+
+  const purities = {
+    gold: [
+      { label: "22K (916 Hallmark - गहने)", val: "22K" },
+      { label: "24K (999 Pure - सिक्का/बिस्किट)", val: "24K" },
+      { label: "18K (750 - डायमंड/स्टोन)", val: "18K" },
+      { label: "14K (585 - लाइटवेट)", val: "14K" }
+    ],
+    silver: [
+      { label: "999 Fine Silver (शुद्ध चांदी)", val: "999" },
+      { label: "925 Sterling Silver (ज्वेलरी)", val: "925" },
+      { label: "800 Local Silver (पायल/बिछिया)", val: "800" }
+    ]
+  };
+
+  function fmt(n) { return "₹" + Math.round(n).toLocaleString('en-IN'); }
+
+  function init() {
+    populatePurities();
+    loadSavedRates();
+  }
+
+  function populatePurities() {
+    const opts = purities[currentMetal].map(p => `<option value="${p.val}">${p.label}</option>`).join('');
+    document.getElementById('revPurity').innerHTML = opts;
+    document.getElementById('newPurity').innerHTML = opts;
+    const q = currentMetal === 'gold' ? 'gold+rate+today+india' : 'silver+rate+today+india';
+    document.getElementById('liveRateLink1').href = `https://google.com{q}`;
+    document.getElementById('liveRateLink2').href = `https://google.com{q}`;
+    document.getElementById('liveRateLink3').href = `https://google.com{q}`;
+  }
+
+  function loadSavedRates() {
+    const key = currentMetal === 'gold' ? 'sch_gold_rate' : 'sch_silver_rate';
+    const def = currentMetal === 'gold' ? '117250' : '950';
+    const saved = localStorage.getItem(key) || def;
+    ['revRate', 'newRate', 'budRate'].forEach(id => document.getElementById(id).value = saved);
+    document.getElementById('oldRate').value = currentMetal === 'gold' ? '128000' : '950';
+    document.getElementById('oldTunch').value = currentMetal === 'gold' ? '91.6' : '92.5';
+  }
+
+  function saveRate(val) {
+    if (!val) return;
+    const key = currentMetal === 'gold' ? 'sch_gold_rate' : 'sch_silver_rate';
+    localStorage.setItem(key, val);
+    ['revRate', 'newRate', 'budRate'].forEach(id => {
+      if (document.activeElement.id !== id) document.getElementById(id).value = val;
+    });
+  }
+
+  function setMetal(metal) {
+    currentMetal = metal;
+    document.body.classList.toggle('silver-mode', metal === 'silver');
+    document.getElementById('btnGold').classList.toggle('active', metal === 'gold');
+    document.getElementById('btnSilver').classList.toggle('active', metal === 'silver');
+    populatePurities();
+    loadSavedRates();
+    document.querySelectorAll('.result-card').forEach(el => el.classList.remove('show'));
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleAdv(id) { document.getElementById(id).classList.toggle('open'); }
+
+  function toggleLang() {
+    currentLang = currentLang === 'hi' ? 'en' : 'hi';
+    document.getElementById('tagline').textContent = i18n[currentLang].tagline;
+    document.querySelectorAll('[data-t]').forEach(el => {
+      const k = el.getAttribute('data-t');
+      if (i18n[currentLang][k]) el.textContent = i18n[currentLang][k];
+    });
+  }
+
+  // Voice Input (Web Speech API)
+  function startVoice(inputId, btn) {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) { alert(currentLang === 'hi' ? 'आपके ब्राउज़र में माइक सपोर्ट नहीं है।' : 'Voice input not supported in this browser.'); return; }
+    const rec = new SpeechRec();
+    rec.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+    btn.classList.add('listening');
+    rec.onresult = (e) => {
+      const text = e.results[0][0].transcript;
+      const num = text.replace(/[^0-9.]/g, '');
+      if (num) {
+        const inp = document.getElementById(inputId);
+        inp.value = num;
+        inp.dispatchEvent(new Event('input'));
+      }
+      btn.classList.remove('listening');
+    };
+    rec.onerror = () => btn.classList.remove('listening');
+    rec.onend = () => btn.classList.remove('listening');
+    rec.start();
+  }
+
+  // 1. REVERSE BILL CHECKER
+  function calcReverse(scroll = false) {
+    const rawW = parseFloat(document.getElementById('revWeight').value);
+    const unit = parseFloat(document.getElementById('revUnit').value);
+    const stone = parseFloat(document.getElementById('revStone').value) || 0;
+    const rate10 = parseFloat(document.getElementById('revRate').value);
+    const bill = parseFloat(document.getElementById('revBill').value);
+    const hallmark = document.getElementById('revHallmark').checked ? 53.10 : 0;
+    const isJobWork = document.getElementById('revJobWork').checked;
+
+    const totalGrams = (rawW || 0) * unit;
+    const netGrams = Math.max(0, totalGrams - stone);
+    document.getElementById('netWeightHint').textContent = stone > 0 ? `Net: ${netGrams.toFixed(2)}g` : '';
+
+    if (!netGrams || !rate10 || !bill) { document.getElementById('revResult').classList.remove('show'); return; }
+
+    const metalVal = netGrams * (rate10 / 10);
+    const billMinusHallmark = bill - hallmark;
+    let gst, makingRs, makingPct;
+
+    if (isJobWork) {
+      // 5% GST only on making charge
+      const makingWithGst = billMinusHallmark;
+      makingRs = makingWithGst / 1.05;
+      gst = makingWithGst - makingRs;
+    } else {
+      const preGst = billMinusHallmark / 1.03;
+      gst = billMinusHallmark - preGst;
+      makingRs = preGst - metalVal;
+    }
+    makingPct = (makingRs / metalVal) * 100;
+
+    const meter = document.getElementById('revMeter');
+    let advice = '';
+    if (makingPct <= 12) {
+      meter.className = 'meter-banner meter-green';
+      meter.textContent = currentLang === 'hi' ? `🟢 सही दाम है! (मेकिंग चार्ज: ${makingPct.toFixed(1)}%)` : `🟢 Fair Price! (Making: ${makingPct.toFixed(1)}%)`;
+      advice = currentLang === 'hi' ? 'यह मेकिंग चार्ज बाज़ार के हिसाब से बिल्कुल ठीक है।' : 'This making charge is fair as per market standards.';
+    } else if (makingPct <= 18) {
+      meter.className = 'meter-banner meter-yellow';
+      meter.textContent = currentLang === 'hi' ? `🟡 थोड़ा ज़्यादा है! (मेकिंग चार्ज: ${makingPct.toFixed(1)}%)` : `🟡 Slightly High! (Making: ${makingPct.toFixed(1)}%)`;
+      const saveEst = ((makingPct - 11) / 100) * metalVal;
+      advice = currentLang === 'hi' ? `हैवी डिज़ाइन के लिए ठीक है, वरना आप करीब ${fmt(saveEst)} कम करवा सकते हैं।` : `Okay for heavy designs, otherwise negotiate around ${fmt(saveEst)} off.`;
+    } else {
+      meter.className = 'meter-banner meter-red';
+      meter.textContent = currentLang === 'hi' ? `🔴 बहुत ज़्यादा चार्ज! (मेकिंग: ${makingPct.toFixed(1)}%)` : `🔴 Very High Charge! (Making: ${makingPct.toFixed(1)}%)`;
+      const saveEst = ((makingPct - 12) / 100) * metalVal;
+      advice = currentLang === 'hi' ? `सावधान! दुकानदार ज़्यादा मेकिंग जोड़ रहा है। आप ${fmt(saveEst)} तक बचा सकते हैं।` : `Alert! Making charge is very high. You can save up to ${fmt(saveEst)}.`;
+    }
+
+    lastWaText = `⚖️ *SonaChandiHisab बिल रिपोर्ट*\n• नेट वज़न: ${netGrams.toFixed(2)}g\n• असली मेटल कीमत: ${fmt(metalVal)}\n• छुपा मेकिंग चार्ज: ${fmt(makingRs)} (${makingPct.toFixed(1)}%)\n• GST: ${fmt(gst)}\n• कुल बिल: ${fmt(bill)}\n\nअपना बिल भी 5 सेकंड में चेक करें: ${window.location.href}`;
+
+    document.getElementById('revBody').innerHTML = `
+      <div class="res-row"><span>असली मेटल कीमत (${netGrams.toFixed(2)}g)</span><b>${fmt(metalVal)}</b></div>
+      <div class="res-row"><span>छुपा मेकिंग चार्ज (${makingPct.toFixed(1)}%)</span><b>${fmt(makingRs)}</b></div>
+      <div class="res-row"><span>GST (${isJobWork ? '5% Job Work' : '1.5% CGST + 1.5% SGST'})</span><b>${fmt(gst)}</b></div>
+      ${hallmark ? `<div class="res-row"><span>हॉलमार्क चार्ज</span><b>₹53</b></div>` : ''}
+      <div class="res-row total"><span>कुल बिल</span><span>${fmt(bill)}</span></div>
+      <div class="advice-box">💡 ${advice}</div>
+      <button class="wa-btn" onclick="shareWA()">📲 WhatsApp पर परिवार को भेजें</button>
+    `;
+    document.getElementById('revResult').classList.add('show');
+    if (scroll) document.getElementById('revResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // 2. NEW BILL CALCULATOR
+  function calcNewBill(scroll = false) {
+    const rawW = parseFloat(document.getElementById('newWeight').value);
+    const unit = parseFloat(document.getElementById('newUnit').value);
+    const stone = parseFloat(document.getElementById('newStone').value) || 0;
+    const rate10 = parseFloat(document.getElementById('newRate').value);
+    const mk = parseFloat(document.getElementById('newMaking').value) || 0;
+    const mkType = document.getElementById('newMakingType').value;
+    const hallmark = document.getElementById('newHallmark').checked ? 53.10 : 0;
+
+    const netGrams = Math.max(0, (rawW || 0) * unit - stone);
+    if (!netGrams || !rate10) { document.getElementById('newResult').classList.remove('show'); return; }
+
+    const metalVal = netGrams * (rate10 / 10);
+    const makingRs = mkType === 'pct' ? (metalVal * mk / 100) : (netGrams * mk);
+    const subTotal = metalVal + makingRs;
+    const gst = subTotal * 0.03;
+    const total = subTotal + gst + hallmark;
+
+    lastWaText = `⚖️ *SonaChandiHisab नया बिल अनुमान*\n• वज़न: ${netGrams.toFixed(2)}g\n• मेटल कीमत: ${fmt(metalVal)}\n• मेकिंग चार्ज: ${fmt(makingRs)}\n• 3% GST: ${fmt(gst)}\n• कुल सही बिल: ${fmt(total)}\n\nचेक करें: ${window.location.href}`;
+
+    document.getElementById('newBody').innerHTML = `
+      <div class="res-row"><span>मेटल कीमत (${netGrams.toFixed(2)}g)</span><b>${fmt(metalVal)}</b></div>
+      <div class="res-row"><span>मेकिंग चार्ज</span><b>${fmt(makingRs)}</b></div>
+      <div class="res-row"><span>3% GST (1.5% + 1.5%)</span><b>${fmt(gst)}</b></div>
+      ${hallmark ? `<div class="res-row"><span>हॉलमार्क चार्ज</span><b>₹53</b></div>` : ''}
+      <div class="res-row total"><span>कुल सही बिल</span><span>${fmt(total)}</span></div>
+      <button class="wa-btn" onclick="shareWA()">📲 WhatsApp पर शेयर करें</button>
+    `;
+    document.getElementById('newResult').classList.add('show');
+    if (scroll) document.getElementById('newResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // 3. OLD EXCHANGE
+  function calcExchange(scroll = false) {
+    const w = parseFloat(document.getElementById('oldWeight').value);
+    const tunch = parseFloat(document.getElementById('oldTunch').value);
+    const rate10 = parseFloat(document.getElementById('oldRate').value);
+    const offer = parseFloat(document.getElementById('oldOffer').value) || 0;
+    if (!w || !tunch || !rate10) { document.getElementById('oldResult').classList.remove('show'); return; }
+
+    const pureGrams = w * (tunch / 100);
+    const meltVal = pureGrams * (rate10 / 10);
+    const meter = document.getElementById('oldMeter');
+    let diffHtml = '';
+
+    if (offer > 0) {
+      const loss = meltVal - offer;
+      const lossPct = (loss / meltVal) * 100;
+      meter.style.display = 'flex';
+      if (lossPct <= 2) { meter.className = 'meter-banner meter-green'; meter.textContent = `🟢 बहुत बढ़िया ऑफर! (कटौती: ${lossPct.toFixed(1)}%)`; }
+      else if (lossPct <= 5) { meter.className = 'meter-banner meter-yellow'; meter.textContent = `🟡 सामान्य कटौती (${lossPct.toFixed(1)}%)`; }
+      else { meter.className = 'meter-banner meter-red'; meter.textContent = `🔴 ज़्यादा कटौती हो रही है! (${lossPct.toFixed(1)}%)`; }
+      diffHtml = `<div class="res-row"><span>दुकानदार की कटौती</span><b style="color:var(--red);">${fmt(loss)} (${lossPct.toFixed(1)}%)</b></div>`;
+    } else { meter.style.display = 'none'; }
+
+    document.getElementById('oldBody').innerHTML = `
+      <div class="res-row"><span>शुद्ध मेटल वज़न (${tunch}%)</span><b>${pureGrams.toFixed(2)} g</b></div>
+      <div class="res-row total"><span>असली कीमत (Melt Value)</span><span>${fmt(meltVal)}</span></div>
+      ${diffHtml}
+    `;
+    document.getElementById('oldResult').classList.add('show');
+    if (scroll) document.getElementById('oldResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // 4. BUDGET TO WEIGHT
+  function calcBudget(scroll = false) {
+    const bud = parseFloat(document.getElementById('budAmount').value);
+    const rate10 = parseFloat(document.getElementById('budRate').value);
+    const mk = parseFloat(document.getElementById('budMaking').value) || 0;
+    if (!bud || !rate10) { document.getElementById('budResult').classList.remove('show'); return; }
+
+    const preGst = bud / 1.03;
+    const metalVal = preGst / (1 + mk / 100);
+    const grams = metalVal / (rate10 / 10);
+
+    document.getElementById('budBody').innerHTML = `
+      <div class="res-row total"><span>आपको मिलेगा (वज़न)</span><span>${grams.toFixed(2)} ग्राम</span></div>
+      <div class="res-row"><span>तोला में (10g के हिसाब से)</span><b>${(grams / 10).toFixed(2)} तोला</b></div>
+      <div class="res-row"><span>3% GST + ${mk}% मेकिंग के बाद</span><b>${fmt(bud)}</b></div>
+    `;
+    document.getElementById('budResult').classList.add('show');
+    if (scroll) document.getElementById('budResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function shareWA() {
+    window.open('https://wa.me' + encodeURIComponent(lastWaText), '_blank');
+  }
+
+  const modals = {
+    about: { t: "About SonaChandiHisab", p: "SonaChandiHisab एक 100% फ्री और स्वतंत्र भारतीय वेब टूल है, जिसे आम ग्राहकों को सोने-चांदी के बिल, मेकिंग चार्ज और 3% GST का सही हिसाब समझाने के लिए बनाया गया है।" },
+    privacy: { t: "Privacy Policy", p: "हम आपका कोई भी पर्सनल डेटा, बिल या मोबाइल नंबर अपने सर्वर पर सेव नहीं करते। सारी गणना केवल आपके ब्राउज़र के अंदर होती है।" },
+    disclaimer: { t: "Disclaimer", p: "इस टूल में दी गई गणना शैक्षिक और जानकारी के उद्देश्य से है। सोने-चांदी के लाइव भाव शहर और दुकान के अनुसार बदल सकते हैं। कृपया अंतिम भुगतान से पहले अपने ज्वेलर के पक्के बिल से मिलान अवश्य करें।" }
+  };
+  function openModal(k) {
+    document.getElementById('modalTitle').textContent = modals[k].t;
+    document.getElementById('modalText').textContent = modals[k].p;
+    document.getElementById('infoModal').classList.add('open');
+  }
+  function closeModal() { document.getElementById('infoModal').classList.remove('open'); }
+
+  init();
+</script>
+</body>
+</html>
