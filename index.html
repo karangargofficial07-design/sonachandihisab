@@ -247,6 +247,19 @@ details p{font-size:.79rem;color:var(--muted);margin-top:8px}
     <details><summary data-t="fq7">What is the exact gold & silver bill formula with GST?</summary><p data-t="fa7">Final Bill = (Net Weight × Purity Rate) + Making Charges + ₹53.10 Hallmark + 3% GST on total.</p></details>
 
   </section>
+    <section class="card" style="margin-bottom:14px">
+    <h2 class="s-tit">📊 Gold Bhav Today, Silver Bhav &amp; Jewellery Bill Guide (2026)</h2>
+    <p style="font-size:.79rem;color:var(--muted);margin-bottom:8px;line-height:1.6">
+      Before buying or selling jewellery, always check <b>Gold Bhav Today</b>, <b>Silver Bhav Today</b>, and <b>Aaj Ka Sona Chandi Bhav (सोना चांदी भाव)</b> using the IBJA live rate. <b>SonaChandiHisab</b> calculates exact <b>24K, 22K (916), 18K gold</b> and <b>999 silver</b> bills, catching hidden making charges and verifying <b>3% GST (1.5% CGST + 1.5% SGST)</b> in seconds.
+    </p>
+    <p style="font-size:.79rem;color:var(--muted);margin-bottom:8px;line-height:1.6">
+      <b>Stone, Pearl &amp; Lac Weight Deduction:</b> Gross weight is the total weight on the scale, while <b>Net Gold Weight</b> is calculated after deducting stones, beads, pearls, wax, and lac (kundan/polki jewellery can have 15–25% non-gold material). Always pay gold rates only on net metal weight.
+    </p>
+    <p style="font-size:.79rem;color:var(--muted);line-height:1.6">
+      <b>Old Gold Exchange &amp; Refining Deduction:</b> Selling old gold attracts 0% GST. Jewellers typically deduct <b>1% to 2% refining/melting charges</b> on plain 916 hallmarked gold and <b>2% to 4%</b> on stone-set jewellery.
+    </p>
+  </section>
+
 
   <footer class="ftr">
     <div class="badge">🇮🇳 Made in India • 100% Free & Private</div>
@@ -308,7 +321,7 @@ function popP(){
   $('rP').innerHTML=s; $('nP').innerHTML=s; $('bP').innerHTML=s; $('oPSel').innerHTML=s2;
 }
 function ldR(){
-  var k=metal=='gold'?'sch_g24':'sch_s99', v=localStorage.getItem(k)||(metal=='gold'?'128000':'950');
+  var k=metal=='gold'?'sch_g24':'sch_s99', v=localStorage.getItem(k)||(metal=='gold'?'128000':'1600');
   ['rR','nR','oR','bR'].forEach(function(id){$(id).value=v;});
   $('oT').value=metal=='gold'?'91.6':'92.5';
 }
